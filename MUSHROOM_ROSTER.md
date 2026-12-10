@@ -33,7 +33,7 @@ The other entry point ("Not sure? Find my mushroom") shows every trait in use, g
 
 30 traits total, fixed pool — every mushroom (new or old) draws its 3 tags from this list only, so match results stay meaningful across the whole roster.
 
-## 3. Live Mushroom Roster (115 named cards)
+## 3. Live Mushroom Roster (149 named cards)
 
 Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo set or the P01-P38 batch · **Refreshed** = same character, new single photo, description/traits unchanged · **Multi-piece** = multiple clay pieces sharing one name/description/traits (all cards say e.g. "Fungary", ids differ: `fungary-1` / `fungary-2` / ...) · **Restored** = older `.webp` photo brought back after being temporarily hidden by the photo-set sync; description/traits unchanged.
 
@@ -45,35 +45,51 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Bean | Restored | cheerful · cozy · happy | Perpetually pleased. Ask him why, he won't know. |
 | Billy | New | nervous · quiet · sad | Assumes the worst. Usually right. |
 | Bitterbutton ×3 | Multi-piece | grumpy · sad · stubborn | Your tiny rage manager for everyday frustrations. |
+| Blesshim | New | nervous · sweet · curious | Bless him. He tried. He really tried. |
+| Brady | New | cheerful · happy · playful | Smiles first. Asks questions never. |
+| Bubbles | New | quirky · surprised · dreamy | Floats through life. Mostly confused. |
 | Caleb | Restored | calm · dreamy · serene | Off in his own galaxy. Send snacks. |
+| Calmuel | New | calm · confident · wise | Calm, collected, and one eyebrow ahead of you. |
 | Camille | New | curious · gentle · quirky | One eye says curious. The other says something else entirely. |
 | Carrie | New | nervous · quirky · surprised | Always mid double-take. |
 | Catshroom | New | playful · curious · quirky | Not a cat. Acts like one anyway. |
 | Chancelina | New | serene · calm · dreamy | Elegant, aloof, unbothered by the moss. |
 | Charlie | New | nervous · alert · quiet | Charlie's fine. Charlie's just processing. |
 | Chillbert ×7 | Multi-piece | chill · confident · playful | Fingers up, problems down. You're welcome. |
+| Chillentano | New | chill · sleepy · cozy | Hands up. Not surrendering, just relaxing. |
+| Chillford | New | chill · confident · sassy | Chill by birth. Smug by choice. |
+| Chillip | New | chill · sleepy · quiet | Took a chill pill. Then a nap. |
 | Churo | Restored | cozy · gentle · sleepy | Naps professionally. Very good at it. |
+| Cinnamon | New | curious · cozy · sweet | Small, sweet, a little bit spicy. |
 | Clay | New | cheerful · playful · silly | Literally made of clay. Doesn't dwell on it. |
+| Cosmo | New | mysterious · confident · quirky | Dotted like the night sky. Won’t elaborate. |
 | Creed | New | serious · stubborn · alert | Has a creed. Won't share it. |
 | Disco Shroo | New | confident · playful · silly | Born under a disco ball. Never left. |
+| Dobby | New | nervous · sad · curious | Worries on your behalf. No charge. |
+| Dolly | New | sweet · cozy · dreamy | Sweet, striped, and slightly in the clouds. |
+| Don Worry | New | chill · cheerful · confident | Sunglasses on, problems off. |
 | Doomshroom | Refreshed | angry · grumpy · serious | When life gives lemons, he throws them back screaming. |
 | Echo | Restored | dreamy · quiet · sad | Feels everything, says nothing. |
+| Elfie | New | playful · cheerful · quirky | Small, spotted, up to something festive. |
 | Eligiah | New | surprised · alert · curious | Wide-eyed about literally everything. |
 | Eric | New | nervous · quirky · silly | That mouth again. Never a good sign. |
-| Eternity | New | calm · serene · wise | Closed her eyes once. Hasn't opened them since. |
+| Eternity | Refreshed | calm · serene · wise | Closed her eyes once. Hasn't opened them since. |
+| Ever | New | quiet · wise · serious | Ever watchful. Ever silent. Ever so slightly judging. |
 | Faye | Restored | dreamy · gentle · sweet | Made of stardust and soft feelings. |
 | Fern | Restored | curious · quirky · sassy | Knows something you don't. |
 | Ferris | New | confident · playful · cheerful | Skipping today. Skipping every day. |
-| Frustrashroom ×2 | Multi-piece | frustrated · grumpy · stubborn | I don't know what I'm doing either. |
+| Frustrashroom ×3 | Multi-piece | frustrated · grumpy · stubborn | I don't know what I'm doing either. |
 | Fungary ×3 | Multi-piece | cheerful · curious · friendly | I'm fine, I'm fine. |
 | Garlic | New | alert · nervous · quirky | Keeps vampires and small talk away. |
+| Gill The Chill | New | chill · calm · friendly | Chill is in the name. Chill is the whole personality. |
 | Grumplet ×4 | Multi-piece | grumpy · serious · stubborn | He judges the world so you can relax. Just let him speak to the manager. |
 | Heaven | New | alert · mysterious · quirky | Cracked, spotted, faraway. Not from around here. |
 | Hero | New | alert · curious · sweet | Hero, in name only. Still scared of the dark. |
 | Honey | New | curious · gentle · sweet | Sweet as the name promises. Slightly nosy about it. |
-| Infinity | New | calm · quirky · sleepy | Covered in dots. Counting them put her to sleep. |
+| Infinity | Refreshed | calm · quirky · sleepy | All veins and no end in sight. Tracing them put her to sleep. |
 | Jamie | Restored | curious · friendly · happy | Everyone's favorite new best friend. |
 | Jimothy | New | serious · stubborn · calm | Not impressed. Rarely is. |
+| Jingle | New | surprised · playful · friendly | Wide eyes, tiny mouth. Heard something. Won’t say what. |
 | Johaness | Restored | calm · gentle · sweet | Quietly the nicest one here. |
 | Kyle | New | cheerful · happy · silly | Grinning. No particular reason. |
 | Lennard | Restored | confident · serious · stubborn | Not asking twice. |
@@ -87,7 +103,10 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Mabel | New | alert · mysterious · nervous | Knows something. Isn't saying what. |
 | Mark | Restored | curious · playful · silly | Found a ladybug. Life complete. |
 | Maxie | New | curious · silly · surprised | Didn't see that coming. Never does. |
+| Mikkey | New | happy · friendly · silly | Permanent grin. Has never had a bad day. |
+| Monty | New | curious · quirky · silly | Nose first, questions later. |
 | Moss | Restored | calm · cozy · gentle | Settled in. Never leaving. |
+| Muffin | New | sweet · cozy · quirky | Soft on the inside, swirly on top. |
 | Mushmello ×2 | Multi-piece | cozy · sleepy · sweet | The one that keeps the nicest, sweetest dreams. The rest can burn. |
 | Nemo | Restored | chill · dreamy · serene | Found Nemo. He wasn't lost, just chilling. |
 | Nina | New | curious · happy · surprised | Delighted by absolutely everything, apparently. |
@@ -104,7 +123,9 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Pippa | New | alert · mysterious · quiet | Watches. Says nothing. Never blinks first. |
 | Pixie | New | curious · quirky · sweet | Small, sweet, up to something. |
 | Plotty | New | grumpy · stubborn · serious | Plotty's plan has 47 steps. Step one: glare. |
+| Poppy | New | cheerful · energetic · happy | Small, red, and thrilled to be here. |
 | Professor Spore | Refreshed | calm · serious · wise | Ask anything. He'll nod knowingly. |
+| Pudding | New | sad · gentle · quiet | Wobbly, soft, and a little weepy. |
 | Raven | Restored | calm · gentle · serene | Peace, but make it pastel. |
 | Ray | New | cheerful · happy · friendly | A literal ray of sunshine. Slightly damp. |
 | Robert | New | serious · calm · quiet | Robert doesn't do small talk. |
@@ -113,9 +134,13 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Samson | New | confident · friendly · happy | All the confidence, none of the muscles. |
 | Secret | Restored | cheerful · curious · playful | Can't tell you. Wouldn't be a secret. |
 | Shhhroom | New | quiet · mysterious · nervous | Shhh. Or don't. Whatever. Shhh though. |
+| Shiitake Happens | New | frustrated · surprised · quirky | It happens. He’s just never ready. |
 | Shroomita | Refreshed | alert · confident · mysterious | She just got here. It got exclusive. |
+| Shroomothy | New | confident · sleepy · gentle | Mid-stretch. Mid-nap. Mid-everything. |
 | Shroopsy ×4 | Multi-piece | energetic · quirky · silly | Shroopsy had a plan. This was not it. |
 | Skippy | Restored | calm · chill · confident | Too cool to rush. |
+| Skittles | New | cheerful · silly · energetic | Sweet, bright, and a little too much sugar. |
+| Slowrence | New | sleepy · sassy · dreamy | Takes his time. Has all of it. |
 | Spoon | New | cheerful · friendly · playful | Stirs up trouble. Sweetly. |
 | Sporacle ×2 | Multi-piece | calm · mysterious · wise | Sporacle has seen the future. Sporacle is taking a moment. |
 | Sporella | New | confident · sweet · mysterious | Sporella. Yes, like the ball. No, no prince. |
@@ -124,16 +149,24 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Ted | Restored | calm · confident · playful | Knows exactly what he's doing. |
 | Teeny And Tiny | Restored | energetic · friendly · playful | Small, loud, inseparable. |
 | Theo | New | curious · calm · alert | Theo's just here for the view. |
+| Timmy | New | playful · friendly · curious | Little guy, big blue hat, zero worries. |
 | Tofu | Restored | curious · friendly · gentle | Goes well with literally everyone. |
 | Tove | Restored | chill · serene · sleepy | Basically already asleep. |
+| Tranquilliam | New | serene · quiet · wise | Tranquil by name, tranquil by nature. Don’t test either. |
 | Troy | New | calm · friendly · gentle | Named after a legendary siege. Personally avoids conflict. |
 | Twix | Restored | calm · cozy · sweet | Snack-sized comfort. |
 | Victor | Restored | angry · grumpy · stubborn | Won the argument. Still mad. |
 | Whisper | Restored | calm · quiet · serene | Barely there. Perfectly calm. |
 | Whycelium ×2 | Multi-piece | energetic · silly · surprised | So what? Who cares? Whatever. Take Whycelium home, he handles all the nonsense. |
+| Willy | New | happy · playful · sweet | Wears a candy-cane hat year-round. No regrets. |
 | Winnie | New | cheerful · gentle · sweet | Blushes at everything. Means it every time. |
+| Грибгорий | New | nervous · surprised · silly | Saw something. Still processing. |
+| Гриборис Ёлкин | New | mysterious · wise · serious | Raises one hand. Nobody knows if it’s a wave or a warning. |
+| Грибрагим | New | sassy · sleepy · playful | Hands up, eyes half shut. Has heard it all before. |
+| Грибусик | New | cheerful · sweet · curious | Small, round, and pleased about it. |
+| Григорь | New | quirky · surprised · sweet | Blue, wide-eyed, and always one question away from panic. |
 
-**Tally:** 47 new · 5 refreshed · 11 multi-piece characters (33 cards) · 30 restored = 115 cards.
+**Tally:** 78 new · 7 refreshed · 11 multi-piece characters (34 cards) · 30 restored = 149 cards.
 
 ## 4. P01-P38 batch, resolved
 
