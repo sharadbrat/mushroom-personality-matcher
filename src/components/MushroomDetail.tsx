@@ -5,9 +5,10 @@ interface Props {
   sold: boolean;
   onToggleSold: () => void;
   onStartTest: () => void;
+  onStartCompat: () => void;
 }
 
-export default function MushroomDetail({ mushroom, sold, onToggleSold, onStartTest }: Props) {
+export default function MushroomDetail({ mushroom, sold, onToggleSold, onStartTest, onStartCompat }: Props) {
   return (
     <div className="detail-layout">
       <div className="detail-hero">
@@ -29,7 +30,12 @@ export default function MushroomDetail({ mushroom, sold, onToggleSold, onStartTe
         </div>
         <div className="detail-actions">
           {!sold && (
-            <button className="primary-button" onClick={onStartTest}>Take the Personality Test</button>
+            <>
+              <button className="primary-button" onClick={onStartTest}>Take the Personality Test</button>
+              <button className="primary-button compat-button" onClick={onStartCompat}>
+                Пройти тест на совместимость
+              </button>
+            </>
           )}
           {sold && (
             <div className="sold-message">This mushroom has already found its person.</div>

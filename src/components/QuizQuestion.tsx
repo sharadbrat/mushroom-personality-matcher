@@ -1,13 +1,15 @@
 import type { Question } from '../types';
+import { QUIZ_TEXT, type Lang } from '../i18n';
 
 interface Props {
   question: Question;
   questionNumber: number;
   questionTotal: number;
   onAnswer: (answerText: string) => void;
+  lang?: Lang;
 }
 
-export default function QuizQuestion({ question, questionNumber, questionTotal, onAnswer }: Props) {
+export default function QuizQuestion({ question, questionNumber, questionTotal, onAnswer, lang = 'en' }: Props) {
   return (
     <div className="quiz-phase">
       <div className="progress-dots">
@@ -19,7 +21,7 @@ export default function QuizQuestion({ question, questionNumber, questionTotal, 
           />
         ))}
       </div>
-      <div className="question-eyebrow">Question {questionNumber} of {questionTotal}</div>
+      <div className="question-eyebrow">{QUIZ_TEXT[lang].questionEyebrow(questionNumber, questionTotal)}</div>
       <div className="question-text">{question.text}</div>
       <div className="question-options">
         {question.options.map((opt) => (

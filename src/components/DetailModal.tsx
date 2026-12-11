@@ -9,16 +9,17 @@ interface Props {
   onClose: () => void;
   onToggleSold: () => void;
   onStartTest: () => void;
+  onStartCompat: () => void;
   quizContent: ReactNode;
 }
 
-export default function DetailModal({ mushroom, sold, phase, onClose, onToggleSold, onStartTest, quizContent }: Props) {
+export default function DetailModal({ mushroom, sold, phase, onClose, onToggleSold, onStartTest, onStartCompat, quizContent }: Props) {
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose}>✕</button>
         {phase === 'detail' && (
-          <MushroomDetail mushroom={mushroom} sold={sold} onToggleSold={onToggleSold} onStartTest={onStartTest} />
+          <MushroomDetail mushroom={mushroom} sold={sold} onToggleSold={onToggleSold} onStartTest={onStartTest} onStartCompat={onStartCompat} />
         )}
         {phase !== 'detail' && quizContent}
       </div>

@@ -148,3 +148,7 @@
   font-size: 15px;
   color: #a89a80;
 }
+
+.primary-button.compat-button {
+  background: #c4703f;
+}

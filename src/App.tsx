@@ -9,9 +9,11 @@ import MatchFlowModal from './components/MatchFlowModal';
 import TraitPicker from './components/TraitPicker';
 import MatchResults from './components/MatchResults';
 import { mushrooms, questions } from './data/mushrooms';
-import { buildTraitGroups, fuzzyMatch, pickQuizQuestions } from './utils';
+import { compatQuestionSets } from './data/compatQuestions';
+import { QUIZ_TEXT } from './i18n';
+import { buildTraitGroups, fuzzyMatch, pickMatchPct, pickQuizQuestions } from './utils';
 import { useSoldMushrooms } from './hooks/useSoldMushrooms';
-import type { ConfettiPiece, Mushroom, Question, QuizPhase, MatchFlowPhase } from './types';
+import type { ConfettiPiece, Mushroom, Question, QuizPhase, QuizMode, MatchFlowPhase } from './types';
 import './styles/global.css';
 import './styles/gallery.css';
 import './styles/modal.css';
@@ -31,11 +33,13 @@ function buildConfetti(): ConfettiPiece[] {
 }
 
 const TRAIT_GROUPS = buildTraitGroups(mushrooms);
+const COMPAT_SET_KEY = 'compatSetIndex';
 
 export default function App() {
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [phase, setPhase] = useState<QuizPhase>('detail');
+  const [mode, setMode] = useState<QuizMode>('personality');
   const [qIndex, setQIndex] = useState(0);
   const [quizQuestions, setQuizQuestions] = useState<Question[]>([]);
   const [loadingPct, setLoadingPct] = useState(0);
@@ -43,6 +47,7 @@ export default function App() {
   const [confetti, setConfetti] = useState<ConfettiPiece[]>([]);
   const { soldIds, toggleSold } = useSoldMushrooms();
   const loadingTimer = useRef<number | null>(null);
+  const lastPctRef = useRef<number | null>(null);
 
   const [matchFlow, setMatchFlow] = useState<MatchFlowPhase>(null);
   const [selectedTraits, setSelectedTraits] = useState<string[]>([]);
@@ -79,11 +84,34 @@ export default function App() {
     resetQuiz();
   };
 
-  const startTest = () => {
-    setQuizQuestions(pickQuizQuestions(questions, 5));
+  // The compatibility test walks through its fixed sets in order, one per run,
+  // and remembers where it stopped so a reload does not restart at set 1.
+  const nextCompatSet = (): Question[] => {
+    let idx = 0;
+    try {
+      idx = Number(window.localStorage.getItem(COMPAT_SET_KEY)) || 0;
+    } catch {
+      /* storage unavailable: start at set 1 */
+    }
+    idx = ((idx % compatQuestionSets.length) + compatQuestionSets.length) % compatQuestionSets.length;
+    try {
+      window.localStorage.setItem(COMPAT_SET_KEY, String((idx + 1) % compatQuestionSets.length));
+    } catch {
+      /* ignore */
+    }
+    return compatQuestionSets[idx];
+  };
+
+  const startQuiz = (m: QuizMode) => {
+    setMode(m);
+    setQuizQuestions(m === 'compat' ? nextCompatSet() : pickQuizQuestions(questions, 5));
     setPhase('question');
     setQIndex(0);
+    setLoadingPct(0);
   };
+
+  const startTest = () => startQuiz('personality');
+  const startCompat = () => startQuiz('compat');
 
   const beginLoading = () => {
     if (loadingTimer.current) window.clearInterval(loadingTimer.current);
@@ -96,7 +124,9 @@ export default function App() {
         window.clearInterval(loadingTimer.current!);
         loadingTimer.current = null;
         setLoadingPct(100);
-        setMatchPct(85 + Math.floor(Math.random() * 15));
+        const score = pickMatchPct(lastPctRef.current);
+        lastPctRef.current = score;
+        setMatchPct(score);
         setConfetti(buildConfetti());
         setPhase('reveal');
       } else {
@@ -115,12 +145,7 @@ export default function App() {
     }
   };
 
-  const retakeTest = () => {
-    setQuizQuestions(pickQuizQuestions(questions, 5));
-    setPhase('question');
-    setQIndex(0);
-    setLoadingPct(0);
-  };
+  const retakeTest = () => startQuiz(mode);
 
   const openMatchFlow = () => {
     setMatchFlow('picking');
@@ -178,6 +203,7 @@ export default function App() {
     resetQuiz();
   };
 
+  const lang = mode === 'compat' ? 'ru' : 'en';
   let quizContent = null;
   if (selected) {
     if (phase === 'question') {
@@ -187,11 +213,12 @@ export default function App() {
           questionNumber={qIndex + 1}
           questionTotal={quizQuestions.length}
           onAnswer={answerQuestion}
+          lang={lang}
         />
       );
     } else if (phase === 'loading') {
       quizContent = (
-        <QuizLoading title="Identifying personality, calculating..." subtitle="Please hold your clay still" pct={loadingPct} />
+        <QuizLoading title={QUIZ_TEXT[lang].loadingTitle} subtitle={QUIZ_TEXT[lang].loadingSubtitle} pct={loadingPct} />
       );
     } else if (phase === 'reveal') {
       quizContent = (
@@ -201,6 +228,7 @@ export default function App() {
           confetti={confetti}
           onRetake={retakeTest}
           onClose={closeModal}
+          lang={lang}
         />
       );
     }
@@ -218,6 +246,7 @@ export default function App() {
           onClose={closeModal}
           onToggleSold={() => toggleSold(selected.id)}
           onStartTest={startTest}
+          onStartCompat={startCompat}
           quizContent={quizContent}
         />
       )}

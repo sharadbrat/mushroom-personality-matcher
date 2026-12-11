@@ -17,6 +17,7 @@ export interface TraitGroup {
   traits: string[];
 }
 
+export type QuizMode = 'personality' | 'compat';
 export type QuizPhase = 'detail' | 'question' | 'loading' | 'reveal';
 export type MatchFlowPhase = 'picking' | 'loading' | 'results' | null;
 

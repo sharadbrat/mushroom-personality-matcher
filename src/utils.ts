@@ -9,6 +9,21 @@ export function pickQuizQuestions(pool: Question[], count: number): Question[] {
   return shuffled.slice(0, count);
 }
 
+export const MATCH_MIN = 85;
+export const MATCH_MAX = 99;
+export const MATCH_MIN_GAP = 3;
+
+// Random match score in [MATCH_MIN, MATCH_MAX] that is at least MATCH_MIN_GAP
+// points away from the previous score shown, so two results in a row never
+// look the same.
+export function pickMatchPct(previous: number | null): number {
+  const candidates: number[] = [];
+  for (let n = MATCH_MIN; n <= MATCH_MAX; n++) {
+    if (previous === null || Math.abs(n - previous) >= MATCH_MIN_GAP) candidates.push(n);
+  }
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
 export function fuzzyMatch(name: string, query: string): boolean {
   if (!query) return true;
   const n = name.toLowerCase();

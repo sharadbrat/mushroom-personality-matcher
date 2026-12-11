@@ -1,4 +1,5 @@
 import type { ConfettiPiece, Mushroom } from '../types';
+import { QUIZ_TEXT, type Lang } from '../i18n';
 
 interface Props {
   matchPct: number;
@@ -6,9 +7,11 @@ interface Props {
   confetti: ConfettiPiece[];
   onRetake: () => void;
   onClose: () => void;
+  lang?: Lang;
 }
 
-export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onClose }: Props) {
+export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onClose, lang = 'en' }: Props) {
+  const t = QUIZ_TEXT[lang];
   return (
     <div className="reveal-phase">
       {confetti.map((c) => (
@@ -18,10 +21,10 @@ export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onC
           style={{ left: `${c.left}%`, background: c.color, animation: `confettiFall ${c.duration}s ease-in ${c.delay}s infinite` }}
         />
       ))}
-      <div className="reveal-eyebrow">It's a match!</div>
+      <div className="reveal-eyebrow">{t.revealEyebrow}</div>
       <div className="reveal-pct">{matchPct}%</div>
       <div className="reveal-message">
-        You and {mushroom.name} are basically the same clay. Friendship: officially founded.
+        {t.revealMessage(mushroom.name)}
       </div>
       <div className="reveal-mushroom">
         <img className="reveal-mushroom-image" src={mushroom.image} alt={mushroom.name} />
@@ -33,8 +36,8 @@ export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onC
         </div>
       </div>
       <div className="reveal-actions">
-        <button className="secondary-button" onClick={onRetake}>Take Again</button>
-        <button className="primary-button" onClick={onClose}>Back to Mushrooms</button>
+        <button className="secondary-button" onClick={onRetake}>{t.retake}</button>
+        <button className="primary-button" onClick={onClose}>{t.back}</button>
       </div>
     </div>
   );
