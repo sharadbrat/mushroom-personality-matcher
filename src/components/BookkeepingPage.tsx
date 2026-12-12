@@ -1,6 +1,12 @@
 import { useMemo } from 'react';
 import { mushrooms } from '../data/mushrooms';
-import { useBookkeeping, type BookkeepingRecord, type PaymentMethod } from '../hooks/useBookkeeping';
+import {
+  newItem,
+  useBookkeeping,
+  type BookkeepingRecord,
+  type PaymentMethod,
+  type SaleItem,
+} from '../hooks/useBookkeeping';
 import { useLanguage } from '../LanguageContext';
 
 interface Props {
@@ -20,7 +26,7 @@ const sum = (records: BookkeepingRecord[]) => records.reduce((s, r) => s + amoun
 
 export default function BookkeepingPage({ onBack }: Props) {
   const { lang, t } = useLanguage();
-  const { days, addDay, changeDate, deleteDay, addRecord, changeRecord, deleteRecord } =
+  const { days, addDay, changeDate, deleteDay, addRecord, changeRecord, editRecord, deleteRecord } =
     useBookkeeping();
 
   // Newest day first. Days with the same date keep the order they were added.
@@ -36,6 +42,67 @@ export default function BookkeepingPage({ onBack }: Props) {
   const askDeleteDay = (id: string, count: number) => {
     if (count === 0 || window.confirm(t.confirmDeleteDay)) deleteDay(id);
   };
+
+  const renderItem = (dayId: string, r: BookkeepingRecord, item: SaleItem) => {
+    const change = (patch: Partial<SaleItem>) =>
+      editRecord(dayId, r.id, (x) => ({
+        ...x,
+        items: x.items.map((i) => (i.id === item.id ? { ...i, ...patch } : i)),
+      }));
+    const remove = () =>
+      editRecord(dayId, r.id, (x) => ({ ...x, items: x.items.filter((i) => i.id !== item.id) }));
+
+    return (
+      <div className="bk-item" key={item.id}>
+        {item.type === 'mushroom' && (
+          <select
+            className="bk-input"
+            aria-label={t.colMushroom}
+            value={item.mushroomId}
+            onChange={(e) => change({ mushroomId: e.target.value })}
+          >
+            <option value="">{t.selectMushroom}</option>
+            {MUSHROOM_OPTIONS.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+        )}
+        {item.type === 'bag' && (
+          <div className="bk-bag">
+            <span className="bk-bag-label">{t.bags}</span>
+            <input
+              className="bk-input bk-qty"
+              aria-label={t.bags}
+              type="number"
+              inputMode="numeric"
+              min="1"
+              step="1"
+              value={item.qty}
+              onChange={(e) => change({ qty: Math.max(1, parseInt(e.target.value, 10) || 1) })}
+            />
+          </div>
+        )}
+        {item.type === 'other' && (
+          <input
+            className="bk-input"
+            aria-label={t.other}
+            type="text"
+            placeholder={t.otherPlaceholder}
+            value={item.text}
+            onChange={(e) => change({ text: e.target.value })}
+          />
+        )}
+        <button className="bk-icon" aria-label={t.deleteItem} onClick={remove}>
+          −
+        </button>
+      </div>
+    );
+  };
+
+  const addItem = (dayId: string, recordId: string, type: SaleItem['type']) =>
+    editRecord(dayId, recordId, (x) => ({ ...x, items: [...x.items, newItem(type)] }));
 
   return (
     <div className="bookkeeping-page">
@@ -79,56 +146,47 @@ export default function BookkeepingPage({ onBack }: Props) {
               </button>
             </div>
 
-            {day.records.length > 0 && (
-              <div className="bk-rows">
-                {day.records.map((r) => (
-                  <div className="bk-row" key={r.id}>
-                    <select
-                      className="bk-input bk-mushroom"
-                      aria-label={t.colMushroom}
-                      value={r.mushroomId}
-                      onChange={(e) => changeRecord(day.id, r.id, { mushroomId: e.target.value })}
-                    >
-                      <option value="">{t.selectMushroom}</option>
-                      {MUSHROOM_OPTIONS.map((m) => (
-                        <option key={m.id} value={m.id}>
-                          {m.name}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      className="bk-input bk-price"
-                      aria-label={t.colPrice}
-                      type="number"
-                      inputMode="decimal"
-                      min="0"
-                      step="0.01"
-                      placeholder="€"
-                      value={r.price}
-                      onChange={(e) => changeRecord(day.id, r.id, { price: e.target.value })}
-                    />
-                    <select
-                      className="bk-input bk-pay"
-                      aria-label={t.colPayment}
-                      value={r.payment}
-                      onChange={(e) =>
-                        changeRecord(day.id, r.id, { payment: e.target.value as PaymentMethod })
-                      }
-                    >
-                      <option value="card">{t.payCard}</option>
-                      <option value="cash">{t.payCash}</option>
-                    </select>
-                    <button
-                      className="bk-icon"
-                      aria-label={t.deleteRecord}
-                      onClick={() => deleteRecord(day.id, r.id)}
-                    >
-                      ✕
-                    </button>
-                  </div>
-                ))}
+            {day.records.map((r) => (
+              <div className="bk-sale" key={r.id}>
+                <div className="bk-items">{r.items.map((item) => renderItem(day.id, r, item))}</div>
+                <div className="bk-sale-side">
+                  <input
+                    className="bk-input bk-price"
+                    aria-label={t.colPrice}
+                    type="number"
+                    inputMode="decimal"
+                    min="0"
+                    step="0.01"
+                    placeholder="€"
+                    value={r.price}
+                    onChange={(e) => changeRecord(day.id, r.id, { price: e.target.value })}
+                  />
+                  <select
+                    className="bk-input bk-pay"
+                    aria-label={t.colPayment}
+                    value={r.payment}
+                    onChange={(e) =>
+                      changeRecord(day.id, r.id, { payment: e.target.value as PaymentMethod })
+                    }
+                  >
+                    <option value="card">{t.payCard}</option>
+                    <option value="cash">{t.payCash}</option>
+                  </select>
+                  <button
+                    className="bk-icon"
+                    aria-label={t.deleteRecord}
+                    onClick={() => deleteRecord(day.id, r.id)}
+                  >
+                    ✕
+                  </button>
+                </div>
+                <div className="bk-adders">
+                  <button onClick={() => addItem(day.id, r.id, 'mushroom')}>+ {t.colMushroom}</button>
+                  <button onClick={() => addItem(day.id, r.id, 'bag')}>+ {t.bags}</button>
+                  <button onClick={() => addItem(day.id, r.id, 'other')}>+ {t.other}</button>
+                </div>
               </div>
-            )}
+            ))}
 
             <button className="bk-add-entry" onClick={() => addRecord(day.id)}>
               + {t.addEntry}

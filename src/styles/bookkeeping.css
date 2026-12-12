@@ -77,16 +77,71 @@
   color: #8a7a63;
 }
 
-.bk-rows {
-  padding: 6px 10px 0;
+.bk-sale {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: start;
+  padding: 8px 10px;
+  border-bottom: 1px solid #f4eddd;
 }
 
-.bk-row {
+.bk-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bk-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 84px 96px 36px;
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 32px;
+  gap: 4px;
   align-items: center;
-  padding: 3px 0;
+}
+
+.bk-bag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #4a3d2a;
+}
+
+.bk-bag-label {
+  flex: 1;
+}
+
+.bk-input.bk-qty {
+  width: 72px;
+  flex: none;
+}
+
+.bk-sale-side {
+  display: grid;
+  grid-template-columns: 76px 90px 32px;
+  gap: 4px;
+  align-items: center;
+}
+
+.bk-adders {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bk-adders button {
+  background: #f6f1e3;
+  border: 1px solid #e6dcc8;
+  border-radius: 999px;
+  color: #6b5c42;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 3px 10px;
+  cursor: pointer;
 }
 
 .bk-input {
@@ -134,11 +189,17 @@
 }
 
 @media (max-width: 520px) {
-  .bk-row {
-    grid-template-columns: minmax(0, 1fr) 72px 88px 32px;
-    gap: 4px;
+  .bk-sale {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .bk-day-head {
-    flex-wrap: wrap;
+  .bk-sale-side {
+    grid-template-columns: 1fr 1fr 32px;
+  }
+  .bk-input.bk-date {
+    width: 132px;
+    padding: 0 4px;
+  }
+  .bk-day-sums span {
+    font-size: 11px;
   }
 }

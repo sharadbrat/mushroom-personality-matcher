@@ -2,9 +2,20 @@ import { useCallback, useState } from 'react';
 
 export type PaymentMethod = 'card' | 'cash';
 
+// One thing in a sale. A mushroom is picked from the catalog, bags are a count,
+// and "other" is free text.
+export interface SaleItem {
+  id: string;
+  type: 'mushroom' | 'bag' | 'other';
+  mushroomId: string; // type 'mushroom'
+  qty: number; // type 'bag'
+  text: string; // type 'other'
+}
+
+// One sale. It can hold several items and has one price and one payment method.
 export interface BookkeepingRecord {
   id: string;
-  mushroomId: string;
+  items: SaleItem[];
   // Kept as text so the field can be edited freely. Parse it when you add it up.
   price: string;
   payment: PaymentMethod;
@@ -40,13 +51,26 @@ function readArray(key: string): any[] | null {
   }
 }
 
+export function newItem(type: SaleItem['type']): SaleItem {
+  return { id: newId(), type, mushroomId: '', qty: 1, text: '' };
+}
+
+// Early versions stored one mushroom per record in a `mushroomId` field.
+function normalizeRecord(r: any): BookkeepingRecord {
+  const items: SaleItem[] = Array.isArray(r.items)
+    ? r.items
+    : [{ ...newItem('mushroom'), mushroomId: r.mushroomId ?? '' }];
+  return { id: r.id ?? newId(), items, price: r.price ?? '', payment: r.payment ?? 'card' };
+}
+
 function loadDays(): BookkeepingDay[] {
-  const days = readArray(STORAGE_KEY);
+  const stored = readArray(STORAGE_KEY);
+  const days = stored?.map((d) => ({ ...d, records: (d.records ?? []).map(normalizeRecord) }));
   if (days) return days;
   // Move old undated records into one day so nothing is lost.
   const legacy = readArray(LEGACY_KEY);
   if (legacy && legacy.length > 0) {
-    return [{ id: newId(), date: todayISO(), records: legacy }];
+    return [{ id: newId(), date: todayISO(), records: legacy.map(normalizeRecord) }];
   }
   return [];
 }
@@ -91,7 +115,10 @@ export function useBookkeeping() {
 
   const addRecord = useCallback(
     (dayId: string) =>
-      mapDay(dayId, (r) => [...r, { id: newId(), mushroomId: '', price: '', payment: 'card' }]),
+      mapDay(dayId, (r) => [
+        ...r,
+        { id: newId(), items: [newItem('mushroom')], price: '', payment: 'card' },
+      ]),
     [update]
   );
 
@@ -101,10 +128,17 @@ export function useBookkeeping() {
     [update]
   );
 
+  // Change one sale based on its current state, for example to add or remove an item.
+  const editRecord = useCallback(
+    (dayId: string, id: string, fn: (r: BookkeepingRecord) => BookkeepingRecord) =>
+      mapDay(dayId, (r) => r.map((x) => (x.id === id ? fn(x) : x))),
+    [update]
+  );
+
   const deleteRecord = useCallback(
     (dayId: string, id: string) => mapDay(dayId, (r) => r.filter((x) => x.id !== id)),
     [update]
   );
 
-  return { days, addDay, changeDate, deleteDay, addRecord, changeRecord, deleteRecord };
+  return { days, addDay, changeDate, deleteDay, addRecord, changeRecord, editRecord, deleteRecord };
 }
