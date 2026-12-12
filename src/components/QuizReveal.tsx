@@ -1,5 +1,5 @@
 import type { ConfettiPiece, Mushroom } from '../types';
-import { QUIZ_TEXT, TRAIT_RU, type Lang } from '../i18n';
+import { QUIZ_TEXT, REVEAL_MESSAGES_RU, TRAIT_RU, type Lang } from '../i18n';
 
 interface Props {
   matchPct: number;
@@ -8,10 +8,11 @@ interface Props {
   onRetake: () => void;
   onClose: () => void;
   onBackToMushroom: () => void;
+  messageIndex?: number;
   lang?: Lang;
 }
 
-export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onClose, onBackToMushroom, lang = 'en' }: Props) {
+export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onClose, onBackToMushroom, messageIndex = 0, lang = 'en' }: Props) {
   const t = QUIZ_TEXT[lang];
   return (
     <div className="reveal-phase">
@@ -25,7 +26,9 @@ export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onC
       <div className="reveal-eyebrow">{t.revealEyebrow}</div>
       <div className="reveal-pct">{matchPct}%</div>
       <div className="reveal-message">
-        {t.revealMessage(mushroom.name)}
+        {lang === 'ru'
+          ? REVEAL_MESSAGES_RU[messageIndex % REVEAL_MESSAGES_RU.length]
+          : t.revealMessage(mushroom.name)}
       </div>
       <div className="reveal-mushroom">
         <img className="reveal-mushroom-image" src={mushroom.image} alt={mushroom.name} />

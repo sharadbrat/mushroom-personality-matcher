@@ -27,6 +27,13 @@ export const QUIZ_TEXT = {
   },
 } as const;
 
+// The Russian test ends with one of these. The result screen picks one at random.
+export const REVEAL_MESSAGES_RU = [
+  'Я – это ты. Ты – это гриб. И никого не надо нам!',
+  'Огрибенная удача!',
+  'С Новым грибом!',
+];
+
 export const LANGUAGES: { code: Lang; label: string }[] = [
   { code: 'en', label: 'English' },
   { code: 'ru', label: 'Русский' },

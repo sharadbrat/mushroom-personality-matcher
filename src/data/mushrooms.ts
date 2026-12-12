@@ -141,15 +141,15 @@ const TRAITS: Record<string, [string, string, string]> = {
 };
 
 const DESCRIPTIONS: Record<string, string> = {
-  antonio: 'Mid-aria, always. The neighbors have opinions.',
+  antonio: 'Always singing. How about a duet?',
   apocap: 'Embrace the chaos. Welcome shroomageddon.',
   barney_mc_glee: 'Half asleep, fully delighted.',
   bean: 'Perpetually pleased. Ask him why, he won’t know.',
-  billy: 'Assumes the worst. Usually right.',
+  billy: 'He needs a human touch.',
   bitterbutton: 'Your tiny rage manager for everyday frustrations.',
   blesshim: 'Feel the rain on your skin! No one else can feel it for you! Only you can let it in',
-  brady: 'Smiles first. Asks questions never.',
-  bubbles: 'May your days be sunny and your socks always match.',
+  brady: 'Brady is a candy!',
+  bubbles: 'Floats through life.',
   caleb: 'Off in his own galaxy. Send snacks.',
   calmuel: 'May your troubles turn to truffles!',
   camille: 'One eye says curious. The other says something else entirely.',

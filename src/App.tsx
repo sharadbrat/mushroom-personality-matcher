@@ -10,7 +10,7 @@ import TraitPicker from './components/TraitPicker';
 import MatchResults from './components/MatchResults';
 import { mushrooms, questions } from './data/mushrooms';
 import { compatQuestionSets } from './data/compatQuestions';
-import { QUIZ_TEXT } from './i18n';
+import { QUIZ_TEXT, REVEAL_MESSAGES_RU } from './i18n';
 import { useLanguage } from './LanguageContext';
 import SettingsButton from './components/SettingsButton';
 import SettingsDialog from './components/SettingsDialog';
@@ -66,6 +66,8 @@ export default function App() {
   const [quizQuestions, setQuizQuestions] = useState<Question[]>([]);
   const [loadingPct, setLoadingPct] = useState(0);
   const [matchPct, setMatchPct] = useState(0);
+  const [revealMsgIdx, setRevealMsgIdx] = useState(0);
+  const lastMsgRef = useRef<number | null>(null);
   const [confetti, setConfetti] = useState<ConfettiPiece[]>([]);
   const { soldIds, toggleSold } = useSoldMushrooms();
   const loadingTimer = useRef<number | null>(null);
@@ -153,6 +155,11 @@ export default function App() {
         const score = pickMatchPct(lastPctRef.current);
         lastPctRef.current = score;
         setMatchPct(score);
+        // Pick one of the Russian end texts at random. Never the same one twice in a row.
+        let idx = Math.floor(Math.random() * REVEAL_MESSAGES_RU.length);
+        if (idx === lastMsgRef.current) idx = (idx + 1) % REVEAL_MESSAGES_RU.length;
+        lastMsgRef.current = idx;
+        setRevealMsgIdx(idx);
         setConfetti(buildConfetti());
         setPhase('reveal');
       } else {
@@ -256,6 +263,7 @@ export default function App() {
           onRetake={retakeTest}
           onClose={closeModal}
           onBackToMushroom={resetQuiz}
+          messageIndex={revealMsgIdx}
           lang={lang}
         />
       );

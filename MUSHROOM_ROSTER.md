@@ -39,15 +39,15 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 
 | Name | Status | Traits | Description |
 |---|---|---|---|
-| Antonio | New | confident · silly · energetic | Mid-aria, always. The neighbors have opinions. |
+| Antonio | New | confident · silly · energetic | Always singing. How about a duet? |
 | Apocap | Refreshed | confident · playful · sassy | Embrace the chaos. Welcome shroomageddon. |
 | Barney Mc Glee | New | sleepy · happy · cozy | Half asleep, fully delighted. |
 | Bean | Restored | cheerful · cozy · happy | Perpetually pleased. Ask him why, he won't know. |
-| Billy | New | nervous · quiet · sad | Assumes the worst. Usually right. |
+| Billy | New | nervous · quiet · sad | He needs a human touch. |
 | Bitterbutton ×3 | Multi-piece | grumpy · sad · stubborn | Your tiny rage manager for everyday frustrations. |
 | Blesshim | New | nervous · sweet · curious | Feel the rain on your skin! No one else can feel it for you! Only you can let it in |
-| Brady | New | cheerful · happy · playful | Smiles first. Asks questions never. |
-| Bubbles | New | quirky · surprised · dreamy | May your days be sunny and your socks always match. |
+| Brady | New | cheerful · happy · playful | Brady is a candy! |
+| Bubbles | New | quirky · surprised · dreamy | Floats through life. |
 | Caleb | Restored | calm · dreamy · serene | Off in his own galaxy. Send snacks. |
 | Calmuel | New | calm · confident · wise | May your troubles turn to truffles! |
 | Camille | New | curious · gentle · quirky | One eye says curious. The other says something else entirely. |
