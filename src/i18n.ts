@@ -24,3 +24,81 @@ export const QUIZ_TEXT = {
     back: 'Назад к грибам',
   },
 } as const;
+
+export const LANGUAGES: { code: Lang; label: string }[] = [
+  { code: 'en', label: 'English' },
+  { code: 'ru', label: 'Русский' },
+];
+
+// Text for the page around the quizzes (header, cards, dialogs).
+// Mushroom names, descriptions and quiz questions are content, not UI, so they are not here.
+export const UI_TEXT = {
+  en: {
+    subtitle: 'Pick a clay friend and take the compatibility test',
+    searchPlaceholder: 'Search mushrooms by name...',
+    findMyMushroomLink: 'Not sure? Find my mushroom',
+    gridEmpty: 'No mushrooms match that name. Try a different search.',
+    sold: 'Sold',
+    personalityTest: 'Take the Personality Test',
+    compatTest: 'Compatibility test (in Russian)',
+    soldMessage: 'This mushroom has already found its person.',
+    markAvailable: 'Mark Available',
+    markSold: 'Mark Sold',
+    matchTitle: 'What are you like?',
+    matchSubtitle: (n: number) =>
+      `Pick at least 3 traits and we'll find your closest clay match — ${n} selected`,
+    findMyMushroomButton: 'Find my mushroom',
+    matchLoadingSubtitle: 'Comparing your traits to every mushroom in the patch',
+    resultsTitle: 'Your top matches',
+    resultsSubtitle: 'Ranked by shared personality traits',
+    sharedTraits: (shared: number, total: number) => `${shared} of ${total} traits shared`,
+    resultsEmpty: 'No overlap found with those traits — try picking a different mix.',
+    close: 'Close',
+    settings: 'Settings',
+    language: 'Language',
+  },
+  ru: {
+    subtitle: 'Выберите глиняного друга и пройдите тест на совместимость',
+    searchPlaceholder: 'Поиск грибов по имени...',
+    findMyMushroomLink: 'Не уверены? Найти мой гриб',
+    gridEmpty: 'Грибов с таким именем нет. Попробуйте другой запрос.',
+    sold: 'Продан',
+    personalityTest: 'Пройти тест на личность',
+    compatTest: 'Пройти тест на совместимость',
+    soldMessage: 'Этот гриб уже нашёл своего человека.',
+    markAvailable: 'Сделать доступным',
+    markSold: 'Отметить проданным',
+    matchTitle: 'Какие вы?',
+    matchSubtitle: (n: number) =>
+      `Выберите минимум 3 черты, и мы найдём ближайшего глиняного друга — выбрано: ${n}`,
+    findMyMushroomButton: 'Найти мой гриб',
+    matchLoadingSubtitle: 'Сравниваем ваши черты со всеми грибами на поляне',
+    resultsTitle: 'Ваши лучшие совпадения',
+    resultsSubtitle: 'По числу общих черт',
+    sharedTraits: (shared: number, total: number) => `Общих черт: ${shared} из ${total}`,
+    resultsEmpty: 'Совпадений не найдено — попробуйте выбрать другие черты.',
+    close: 'Закрыть',
+    settings: 'Настройки',
+    language: 'Язык',
+  },
+} as const;
+
+// Trait words stay English in the data (matching uses them); this only changes
+// what is shown on screen.
+export const TRAIT_RU: Record<string, string> = {
+  confident: 'уверенный', playful: 'игривый', sassy: 'дерзкий', energetic: 'энергичный',
+  silly: 'дурашливый', surprised: 'удивлённый', alert: 'настороженный', curious: 'любопытный',
+  cheerful: 'жизнерадостный', happy: 'счастливый', friendly: 'дружелюбный', sweet: 'милый',
+  gentle: 'нежный', cozy: 'уютный', calm: 'спокойный', serene: 'безмятежный',
+  sleepy: 'сонный', dreamy: 'мечтательный', chill: 'расслабленный', quiet: 'тихий',
+  mysterious: 'загадочный', wise: 'мудрый', grumpy: 'ворчливый', stubborn: 'упрямый',
+  serious: 'серьёзный', angry: 'сердитый', sad: 'грустный', frustrated: 'раздражённый',
+  nervous: 'нервный', quirky: 'чудаковатый',
+};
+
+export const GROUP_RU: Record<string, string> = {
+  'Bold & Energetic': 'Смелые и энергичные',
+  'Warm & Social': 'Тёплые и общительные',
+  'Calm & Grounded': 'Спокойные и уравновешенные',
+  'Careful & Steady': 'Осторожные и стойкие',
+};

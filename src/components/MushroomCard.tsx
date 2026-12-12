@@ -1,5 +1,6 @@
 import type { Mushroom } from '../types';
 import { CARD_FOCUS } from '../data/cardFocus';
+import { useLanguage } from '../LanguageContext';
 
 interface Props {
   mushroom: Mushroom;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export default function MushroomCard({ mushroom, sold, onOpen }: Props) {
+  const { t, traitLabel } = useLanguage();
   const focus = CARD_FOCUS[mushroom.id];
   return (
     <button className="mushroom-card" onClick={() => onOpen(mushroom)}>
@@ -22,14 +24,14 @@ export default function MushroomCard({ mushroom, sold, onOpen }: Props) {
             ...(focus && { transform: `scale(${focus.zoom})`, transformOrigin: `${focus.x}% ${focus.y}%` }),
           }}
         />
-        {sold && <div className="sold-badge">Sold</div>}
+        {sold && <div className="sold-badge">{t.sold}</div>}
       </div>
       <div className="mushroom-card-body">
         <div className="mushroom-card-name">{mushroom.name}</div>
         <div className="mushroom-card-description">{mushroom.description}</div>
         <div className="tag-row">
           {mushroom.tags.map((tag) => (
-            <div className="tag-chip" key={tag}>{tag}</div>
+            <div className="tag-chip" key={tag}>{traitLabel(tag)}</div>
           ))}
         </div>
       </div>

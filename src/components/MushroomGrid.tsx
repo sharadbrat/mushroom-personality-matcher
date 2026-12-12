@@ -1,5 +1,6 @@
 import type { Mushroom } from '../types';
 import MushroomCard from './MushroomCard';
+import { useLanguage } from '../LanguageContext';
 
 interface Props {
   mushrooms: Mushroom[];
@@ -8,8 +9,9 @@ interface Props {
 }
 
 export default function MushroomGrid({ mushrooms, soldIds, onOpen }: Props) {
+  const { t } = useLanguage();
   if (mushrooms.length === 0) {
-    return <div className="mushroom-grid-empty">No mushrooms match that name. Try a different search.</div>;
+    return <div className="mushroom-grid-empty">{t.gridEmpty}</div>;
   }
   return (
     <div className="mushroom-grid">

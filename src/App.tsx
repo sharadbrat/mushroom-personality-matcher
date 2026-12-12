@@ -11,6 +11,9 @@ import MatchResults from './components/MatchResults';
 import { mushrooms, questions } from './data/mushrooms';
 import { compatQuestionSets } from './data/compatQuestions';
 import { QUIZ_TEXT } from './i18n';
+import { useLanguage } from './LanguageContext';
+import SettingsButton from './components/SettingsButton';
+import SettingsDialog from './components/SettingsDialog';
 import { buildTraitGroups, fuzzyMatch, pickMatchPct, pickQuizQuestions } from './utils';
 import { useSoldMushrooms } from './hooks/useSoldMushrooms';
 import type { ConfettiPiece, Mushroom, Question, QuizPhase, QuizMode, MatchFlowPhase } from './types';
@@ -36,6 +39,8 @@ const TRAIT_GROUPS = buildTraitGroups(mushrooms);
 const COMPAT_SET_KEY = 'compatSetIndex';
 
 export default function App() {
+  const { lang: uiLang, t } = useLanguage();
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [phase, setPhase] = useState<QuizPhase>('detail');
@@ -203,7 +208,8 @@ export default function App() {
     resetQuiz();
   };
 
-  const lang = mode === 'compat' ? 'ru' : 'en';
+  // The compatibility test is Russian-only. The personality test follows the language setting.
+  const lang = mode === 'compat' ? 'ru' : uiLang;
   let quizContent = null;
   if (selected) {
     if (phase === 'question') {
@@ -262,8 +268,8 @@ export default function App() {
           )}
           {matchFlow === 'loading' && (
             <QuizLoading
-              title="Identifying personality, calculating..."
-              subtitle="Comparing your traits to every mushroom in the patch"
+              title={QUIZ_TEXT[uiLang].loadingTitle}
+              subtitle={t.matchLoadingSubtitle}
               pct={matchLoadingPct}
             />
           )}
@@ -272,6 +278,8 @@ export default function App() {
           )}
         </MatchFlowModal>
       )}
+      <SettingsButton label={t.settings} onClick={() => setSettingsOpen(true)} />
+      {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} />}
     </div>
   );
 }

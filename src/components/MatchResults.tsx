@@ -1,4 +1,5 @@
 import type { Mushroom } from '../types';
+import { useLanguage } from '../LanguageContext';
 
 interface Props {
   results: Mushroom[];
@@ -7,10 +8,11 @@ interface Props {
 }
 
 export default function MatchResults({ results, selectedTraits, onSelect }: Props) {
+  const { t } = useLanguage();
   return (
     <div className="match-flow-content">
-      <div className="match-flow-title">Your top matches</div>
-      <div className="match-flow-subtitle">Ranked by shared personality traits</div>
+      <div className="match-flow-title">{t.resultsTitle}</div>
+      <div className="match-flow-subtitle">{t.resultsSubtitle}</div>
       <div className="match-results-grid">
         {results.map((m) => {
           const shared = m.tags.filter((t) => selectedTraits.includes(t)).length;
@@ -21,14 +23,14 @@ export default function MatchResults({ results, selectedTraits, onSelect }: Prop
               </div>
               <div className="match-result-body">
                 <div className="match-result-name">{m.name}</div>
-                <div className="match-result-label">{shared} of {m.tags.length} traits shared</div>
+                <div className="match-result-label">{t.sharedTraits(shared, m.tags.length)}</div>
               </div>
             </button>
           );
         })}
       </div>
       {results.length === 0 && (
-        <div className="match-results-empty">No overlap found with those traits &mdash; try picking a different mix.</div>
+        <div className="match-results-empty">{t.resultsEmpty}</div>
       )}
     </div>
   );

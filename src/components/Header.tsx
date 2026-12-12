@@ -1,3 +1,5 @@
+import { useLanguage } from '../LanguageContext';
+
 interface Props {
   query: string;
   onQueryChange: (v: string) => void;
@@ -5,11 +7,12 @@ interface Props {
 }
 
 export default function Header({ query, onQueryChange, onFindMushroom }: Props) {
+  const { t } = useLanguage();
   return (
     <div className="header-bar">
       <div className="header-title-group">
         <div className="header-title">Shroomarium</div>
-        <div className="header-subtitle">Pick a clay friend and take the compatibility test</div>
+        <div className="header-subtitle">{t.subtitle}</div>
       </div>
       <div className="header-controls">
         <div className="search-box">
@@ -19,13 +22,13 @@ export default function Header({ query, onQueryChange, onFindMushroom }: Props) 
           </svg>
           <input
             type="text"
-            placeholder="Search mushrooms by name..."
+            placeholder={t.searchPlaceholder}
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
           />
         </div>
         <button className="find-mushroom-button" onClick={onFindMushroom}>
-          Not sure? Find my mushroom
+          {t.findMyMushroomLink}
         </button>
       </div>
     </div>
