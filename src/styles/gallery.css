@@ -19,6 +19,13 @@
   font-size: 26px;
   line-height: 1.1;
   color: #4a3d2a;
+  margin: 0;
+}
+
+.header-logo {
+  display: block;
+  height: 50px;
+  width: auto;
 }
 
 .header-controls {

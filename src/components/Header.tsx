@@ -1,4 +1,5 @@
 import { useLanguage } from '../LanguageContext';
+import logo from '../assets/logo.svg';
 
 interface Props {
   query: string;
@@ -12,7 +13,9 @@ export default function Header({ query, onQueryChange, onFindMushroom, onOpenFil
   const { t } = useLanguage();
   return (
     <div className="header-bar">
-      <div className="header-title">Shroomarium</div>
+      <h1 className="header-title">
+        <img className="header-logo" src={logo} alt="Shroomarium" />
+      </h1>
       <div className="header-controls">
         <div className="search-box">
           <svg width="18" height="18" viewBox="0 0 18 18">
