@@ -35,7 +35,7 @@ export const LANGUAGES: { code: Lang; label: string }[] = [
 export const UI_TEXT = {
   en: {
     searchPlaceholder: 'Search',
-    findMyMushroomLink: 'Not sure? Find my mushroom',
+    findMyMushroomLink: 'Not sure',
     gridEmpty: 'No mushrooms match that name. Try a different search.',
     sold: 'Sold',
     startTest: 'Take the Personality Test',
@@ -61,7 +61,7 @@ export const UI_TEXT = {
   },
   ru: {
     searchPlaceholder: 'Поиск',
-    findMyMushroomLink: 'Не уверены? Найти мой гриб',
+    findMyMushroomLink: 'Не уверен',
     gridEmpty: 'Грибов с таким именем нет. Попробуйте другой запрос.',
     sold: 'Продан',
     startTest: 'Пройти тест на совместимость',
