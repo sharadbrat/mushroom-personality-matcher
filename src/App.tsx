@@ -14,6 +14,7 @@ import { QUIZ_TEXT } from './i18n';
 import { useLanguage } from './LanguageContext';
 import SettingsButton from './components/SettingsButton';
 import SettingsDialog from './components/SettingsDialog';
+import FilterDialog from './components/FilterDialog';
 import { buildTraitGroups, fuzzyMatch, pickMatchPct, pickQuizQuestions } from './utils';
 import { useSoldMushrooms } from './hooks/useSoldMushrooms';
 import type { ConfettiPiece, Mushroom, Question, QuizPhase, QuizMode, MatchFlowPhase } from './types';
@@ -41,6 +42,14 @@ const COMPAT_SET_KEY = 'compatSetIndex';
 export default function App() {
   const { lang: uiLang, t } = useLanguage();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [hideSold, setHideSold] = useState(
+    () => window.localStorage.getItem('shroomarium-hide-sold') === '1'
+  );
+  const changeHideSold = (v: boolean) => {
+    setHideSold(v);
+    window.localStorage.setItem('shroomarium-hide-sold', v ? '1' : '0');
+  };
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [phase, setPhase] = useState<QuizPhase>('detail');
@@ -65,9 +74,13 @@ export default function App() {
     if (matchTimer.current) window.clearInterval(matchTimer.current);
   }, []);
 
+  // Hiding sold mushrooms only filters the list. Nothing is removed from the catalog.
   const filtered = useMemo(
-    () => mushrooms.filter((m) => fuzzyMatch(m.name, query)),
-    [query]
+    () =>
+      mushrooms.filter(
+        (m) => fuzzyMatch(m.name, query) && !(hideSold && soldIds.includes(m.id))
+      ),
+    [query, hideSold, soldIds]
   );
 
   const selected = mushrooms.find((m) => m.id === selectedId) ?? null;
@@ -242,7 +255,13 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Header query={query} onQueryChange={setQuery} onFindMushroom={openMatchFlow} />
+      <Header
+        query={query}
+        onQueryChange={setQuery}
+        onFindMushroom={openMatchFlow}
+        onOpenFilters={() => setFiltersOpen(true)}
+        filtersActive={hideSold}
+      />
       <MushroomGrid mushrooms={filtered} soldIds={soldIds} onOpen={openCard} />
       {selected && (
         <DetailModal
@@ -278,6 +297,13 @@ export default function App() {
         </MatchFlowModal>
       )}
       <SettingsButton label={t.settings} onClick={() => setSettingsOpen(true)} />
+      {filtersOpen && (
+        <FilterDialog
+          hideSold={hideSold}
+          onHideSoldChange={changeHideSold}
+          onClose={() => setFiltersOpen(false)}
+        />
+      )}
       {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} />}
     </div>
   );

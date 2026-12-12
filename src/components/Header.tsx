@@ -4,9 +4,11 @@ interface Props {
   query: string;
   onQueryChange: (v: string) => void;
   onFindMushroom: () => void;
+  onOpenFilters: () => void;
+  filtersActive: boolean;
 }
 
-export default function Header({ query, onQueryChange, onFindMushroom }: Props) {
+export default function Header({ query, onQueryChange, onFindMushroom, onOpenFilters, filtersActive }: Props) {
   const { t } = useLanguage();
   return (
     <div className="header-bar">
@@ -27,6 +29,15 @@ export default function Header({ query, onQueryChange, onFindMushroom }: Props) 
             onChange={(e) => onQueryChange(e.target.value)}
           />
         </div>
+        <button
+          className={`filter-button${filtersActive ? ' filter-button--active' : ''}`}
+          onClick={onOpenFilters}
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M2 4h14M5 9h8M7.5 14h3" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none" />
+          </svg>
+          {t.filterButton}
+        </button>
         <button className="find-mushroom-button" onClick={onFindMushroom}>
           {t.findMyMushroomLink}
         </button>
