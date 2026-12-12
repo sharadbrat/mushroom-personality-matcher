@@ -77,15 +77,6 @@
   color: #8a7a63;
 }
 
-.bk-sale {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 8px;
-  align-items: start;
-  padding: 8px 10px;
-  border-bottom: 1px solid #f4eddd;
-}
-
 .bk-items {
   display: flex;
   flex-direction: column;
@@ -150,39 +141,6 @@
   cursor: default;
 }
 
-.bk-step-price {
-  font-size: 13px;
-  min-width: 40px;
-}
-
-.bk-price-row {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.bk-price-row .bk-price {
-  flex: 1 1 64px;
-  min-width: 60px;
-  text-align: center;
-  font-weight: 800;
-}
-
-.bk-sale-side {
-  display: grid;
-  grid-template-columns: 90px 32px;
-  gap: 4px;
-  align-items: center;
-}
-
-.bk-adders {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
 .bk-adders button {
   background: #f6f1e3;
   border: 1px solid #e6dcc8;
@@ -239,18 +197,149 @@
   cursor: pointer;
 }
 
+/* One sale: its items, then a footer with the add buttons on the left and price, payment and delete on the right. */
+.bk-sale {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #f4eddd;
+}
+
+.bk-sale-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.bk-adders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bk-adders button {
+  background: #f6f1e3;
+  border: 1px solid #e6dcc8;
+  border-radius: 999px;
+  color: #6b5c42;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.bk-sale-pay {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* The price is one joined pill: minus buttons, the amount, plus buttons. */
+.bk-money {
+  display: inline-flex;
+  align-items: stretch;
+  height: 38px;
+  border: 1.5px solid #e2d6bd;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fffdf8;
+}
+
+.bk-m {
+  min-width: 34px;
+  padding: 0 5px;
+  border: none;
+  background: transparent;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.bk-m-minus {
+  color: #a8472c;
+  border-right: 1px solid #f0e4d2;
+}
+
+.bk-m-plus {
+  color: #3f6b2e;
+  border-left: 1px solid #e3ead6;
+}
+
+.bk-m-minus:hover { background: #fbece6; }
+.bk-m-plus:hover { background: #eef4e6; }
+.bk-m:active { filter: brightness(0.93); }
+
+.bk-money-value {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  background: #ffffff;
+  border-left: 1px solid #e2d6bd;
+  border-right: 1px solid #e2d6bd;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  color: #4a3d2a;
+}
+
+.bk-money-value input {
+  width: 58px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  text-align: center;
+  color: #3a2f22;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.bk-money-value input::-webkit-outer-spin-button,
+.bk-money-value input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.bk-money:focus-within {
+  border-color: #6b7d4f;
+}
+
+.bk-input.bk-pay {
+  width: 86px;
+  height: 38px;
+}
+
 @media (max-width: 520px) {
-  .bk-sale {
-    grid-template-columns: minmax(0, 1fr);
+  .bk-sale-pay {
+    width: 100%;
+    gap: 4px;
   }
-  .bk-sale-side {
-    grid-template-columns: 90px 32px;
-    justify-content: end;
+  .bk-money {
+    flex: 1 1 auto;
+    min-width: 0;
   }
-  .bk-step-price {
-    min-width: 34px;
-    padding: 0 3px;
+  .bk-m {
+    flex: 1 1 0;
+    min-width: 24px;
+    padding: 0 2px;
     font-size: 12px;
+  }
+  .bk-money-value {
+    flex: 0 1 auto;
+  }
+  .bk-money-value input {
+    width: 44px;
+  }
+  .bk-input.bk-pay {
+    width: 74px;
+    padding: 0 4px;
   }
   .bk-input.bk-date {
     width: 132px;
