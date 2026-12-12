@@ -76,10 +76,10 @@
 }
 
 .mushroom-grid {
-  padding: 32px 40px;
+  padding: 16px 20px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
 }
 
 .mushroom-grid-empty {
@@ -92,7 +92,7 @@
 
 .mushroom-card {
   background: #ffffff;
-  border-radius: 24px;
+  border-radius: 18px;
   overflow: hidden;
   border: 1px solid #efe6d4;
   box-shadow: 0 3px 0 rgba(58, 47, 34, 0.06), 0 8px 20px rgba(58, 47, 34, 0.05);
@@ -109,7 +109,7 @@
 
 .mushroom-portrait {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   background: #efe6d4;
   overflow: hidden;
 }
@@ -123,8 +123,8 @@
 
 .sold-badge {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 8px;
+  right: 8px;
   background: #4a3d2a;
   color: #fff;
   font-size: 11px;
@@ -136,40 +136,45 @@
 }
 
 .mushroom-card-body {
-  padding: 18px 20px 22px;
+  padding: 8px 11px 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
   flex: 1;
 }
 
 .mushroom-card-name {
   font-family: 'Baloo 2', sans-serif;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 16px;
+  line-height: 1.15;
   color: #4a3d2a;
 }
 
 .mushroom-card-description {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 12px;
+  line-height: 1.35;
   color: #5c4f3c;
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
+  gap: 4px;
+  margin-top: 2px;
 }
 
 .tag-chip {
   background: #f1ead9;
   color: #6b5c42;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  padding: 5px 11px;
+  padding: 2px 8px;
   border-radius: 999px;
 }
 
@@ -205,5 +210,13 @@
   .search-box {
     flex-basis: 100%;
     max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .mushroom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+    gap: 10px;
   }
 }
