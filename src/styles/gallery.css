@@ -4,38 +4,29 @@
   z-index: 10;
   background: #f6f1e7ee;
   backdrop-filter: blur(6px);
-  padding: 28px 40px 20px;
+  padding: 12px 24px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px 20px;
   border-bottom: 1px solid #e6dcc8;
-}
-
-.header-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
 }
 
 .header-title {
   font-family: 'Baloo 2', sans-serif;
   font-weight: 800;
-  font-size: 32px;
+  font-size: 26px;
+  line-height: 1.1;
   color: #4a3d2a;
-}
-
-.header-subtitle {
-  font-size: 14px;
-  color: #8a7a63;
-  font-weight: 600;
 }
 
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: 1 1 auto;
   flex-wrap: wrap;
 }
 
@@ -46,8 +37,10 @@
   background: #ffffff;
   border: 2px solid #e6dcc8;
   border-radius: 999px;
-  padding: 12px 20px;
-  min-width: 260px;
+  padding: 8px 16px;
+  flex: 1 1 200px;
+  max-width: 340px;
+  min-width: 0;
   box-shadow: 0 2px 0 rgba(58, 47, 34, 0.04);
 }
 
@@ -68,10 +61,10 @@
   font-family: 'Baloo 2', sans-serif;
   font-weight: 700;
   font-size: 15px;
-  padding: 14px 22px;
+  padding: 10px 18px;
   border-radius: 999px;
   border: none;
-  box-shadow: 0 4px 0 #9a5731;
+  box-shadow: 0 3px 0 #9a5731;
   white-space: nowrap;
 }
 
@@ -182,7 +175,7 @@
   font-family: 'Baloo 2', sans-serif;
   font-weight: 700;
   font-size: 15px;
-  padding: 12px 20px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: 2px solid #e6dcc8;
   cursor: pointer;
@@ -193,4 +186,17 @@
   background: #6b7d4f;
   border-color: #6b7d4f;
   color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .header-bar {
+    padding: 10px 16px;
+  }
+  .header-controls {
+    justify-content: flex-start;
+  }
+  .search-box {
+    flex-basis: 100%;
+    max-width: none;
+  }
 }

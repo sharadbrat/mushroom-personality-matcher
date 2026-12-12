@@ -12,10 +12,7 @@ export default function Header({ query, onQueryChange, onFindMushroom, onOpenFil
   const { t } = useLanguage();
   return (
     <div className="header-bar">
-      <div className="header-title-group">
-        <div className="header-title">Shroomarium</div>
-        <div className="header-subtitle">{t.subtitle}</div>
-      </div>
+      <div className="header-title">Shroomarium</div>
       <div className="header-controls">
         <div className="search-box">
           <svg width="18" height="18" viewBox="0 0 18 18">

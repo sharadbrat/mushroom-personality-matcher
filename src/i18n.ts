@@ -34,7 +34,6 @@ export const LANGUAGES: { code: Lang; label: string }[] = [
 // Mushroom names, descriptions and quiz questions are content, not UI, so they are not here.
 export const UI_TEXT = {
   en: {
-    subtitle: 'Pick a clay friend and take the compatibility test',
     searchPlaceholder: 'Search mushrooms by name...',
     findMyMushroomLink: 'Not sure? Find my mushroom',
     gridEmpty: 'No mushrooms match that name. Try a different search.',
@@ -61,7 +60,6 @@ export const UI_TEXT = {
     language: 'Language',
   },
   ru: {
-    subtitle: 'Выберите глиняного друга и пройдите тест на совместимость',
     searchPlaceholder: 'Поиск грибов по имени...',
     findMyMushroomLink: 'Не уверены? Найти мой гриб',
     gridEmpty: 'Грибов с таким именем нет. Попробуйте другой запрос.',
