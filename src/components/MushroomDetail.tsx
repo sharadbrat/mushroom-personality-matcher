@@ -6,10 +6,9 @@ interface Props {
   sold: boolean;
   onToggleSold: () => void;
   onStartTest: () => void;
-  onStartCompat: () => void;
 }
 
-export default function MushroomDetail({ mushroom, sold, onToggleSold, onStartTest, onStartCompat }: Props) {
+export default function MushroomDetail({ mushroom, sold, onToggleSold, onStartTest }: Props) {
   const { t, traitLabel } = useLanguage();
   return (
     <div className="detail-layout">
@@ -33,10 +32,7 @@ export default function MushroomDetail({ mushroom, sold, onToggleSold, onStartTe
         <div className="detail-actions">
           {!sold && (
             <>
-              <button className="primary-button" onClick={onStartTest}>{t.personalityTest}</button>
-              <button className="primary-button compat-button" onClick={onStartCompat}>
-                {t.compatTest}
-              </button>
+              <button className="primary-button" onClick={onStartTest}>{t.startTest}</button>
             </>
           )}
           {sold && (

@@ -115,8 +115,8 @@ export default function App() {
     setLoadingPct(0);
   };
 
-  const startTest = () => startQuiz('personality');
-  const startCompat = () => startQuiz('compat');
+  // One button. English runs the personality test, Russian runs the compatibility test.
+  const startTest = () => startQuiz(uiLang === 'ru' ? 'compat' : 'personality');
 
   const beginLoading = () => {
     if (loadingTimer.current) window.clearInterval(loadingTimer.current);
@@ -252,7 +252,6 @@ export default function App() {
           onClose={closeModal}
           onToggleSold={() => toggleSold(selected.id)}
           onStartTest={startTest}
-          onStartCompat={startCompat}
           quizContent={quizContent}
         />
       )}
