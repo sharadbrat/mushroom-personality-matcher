@@ -12,6 +12,7 @@ export const QUIZ_TEXT = {
       `You and ${name} are basically the same clay. Friendship: officially founded.`,
     retake: 'Take Again',
     back: 'Back to Mushrooms',
+    backToMushroom: (name: string) => `Back to ${name}`,
   },
   ru: {
     questionEyebrow: (n: number, total: number) => `Вопрос ${n} из ${total}`,
@@ -22,6 +23,7 @@ export const QUIZ_TEXT = {
       `Вы и ${name} почти из одной глины. Дружба официально основана.`,
     retake: 'Пройти ещё раз',
     back: 'Назад к грибам',
+    backToMushroom: (name: string) => `Назад к грибу ${name}`,
   },
 } as const;
 

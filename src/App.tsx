@@ -247,6 +247,7 @@ export default function App() {
           confetti={confetti}
           onRetake={retakeTest}
           onClose={closeModal}
+          onBackToMushroom={resetQuiz}
           lang={lang}
         />
       );

@@ -7,10 +7,11 @@ interface Props {
   confetti: ConfettiPiece[];
   onRetake: () => void;
   onClose: () => void;
+  onBackToMushroom: () => void;
   lang?: Lang;
 }
 
-export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onClose, lang = 'en' }: Props) {
+export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onClose, onBackToMushroom, lang = 'en' }: Props) {
   const t = QUIZ_TEXT[lang];
   return (
     <div className="reveal-phase">
@@ -36,8 +37,9 @@ export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onC
         </div>
       </div>
       <div className="reveal-actions">
+        <button className="primary-button" onClick={onBackToMushroom}>{t.backToMushroom(mushroom.name)}</button>
         <button className="secondary-button" onClick={onRetake}>{t.retake}</button>
-        <button className="primary-button" onClick={onClose}>{t.back}</button>
+        <button className="secondary-button" onClick={onClose}>{t.back}</button>
       </div>
     </div>
   );
