@@ -113,14 +113,65 @@
   flex: 1;
 }
 
+.bk-stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 .bk-input.bk-qty {
-  width: 72px;
+  width: 56px;
   flex: none;
+  text-align: center;
+  padding: 0 2px;
+}
+
+.bk-step {
+  flex: none;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border: 1.5px solid #e6dcc8;
+  border-radius: 9px;
+  background: #f6f1e3;
+  color: #4a3d2a;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.bk-step:active:not(:disabled) {
+  background: #e8dfc8;
+}
+
+.bk-step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.bk-step-price {
+  font-size: 13px;
+  min-width: 40px;
+}
+
+.bk-price-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bk-price-row .bk-price {
+  flex: 1 1 64px;
+  min-width: 60px;
+  text-align: center;
+  font-weight: 800;
 }
 
 .bk-sale-side {
   display: grid;
-  grid-template-columns: 76px 90px 32px;
+  grid-template-columns: 90px 32px;
   gap: 4px;
   align-items: center;
 }
@@ -193,7 +244,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .bk-sale-side {
-    grid-template-columns: 1fr 1fr 32px;
+    grid-template-columns: 90px 32px;
+    justify-content: end;
+  }
+  .bk-step-price {
+    min-width: 34px;
+    padding: 0 3px;
+    font-size: 12px;
   }
   .bk-input.bk-date {
     width: 132px;
