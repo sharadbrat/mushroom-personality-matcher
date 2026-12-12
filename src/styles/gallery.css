@@ -33,13 +33,13 @@
 .search-box {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: #ffffff;
   border: 2px solid #e6dcc8;
   border-radius: 999px;
-  padding: 8px 16px;
-  flex: 1 1 200px;
-  max-width: 340px;
+  padding: 6px 12px;
+  flex: 0 1 170px;
+  max-width: 170px;
   min-width: 0;
   box-shadow: 0 2px 0 rgba(58, 47, 34, 0.04);
 }
@@ -48,7 +48,7 @@
   border: none;
   outline: none;
   font-family: 'Nunito', sans-serif;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: #3a2f22;
   width: 100%;
