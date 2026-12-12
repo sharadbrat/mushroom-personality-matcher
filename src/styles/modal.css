@@ -273,3 +273,21 @@
 .switch--on .switch-knob {
   transform: translateX(24px);
 }
+
+.settings-section {
+  margin-top: 26px;
+}
+
+.settings-action {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid #e6dcc8;
+  color: #4a3d2a;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-align: left;
+}

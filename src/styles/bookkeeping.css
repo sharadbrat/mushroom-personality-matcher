@@ -1,0 +1,110 @@
+.bookkeeping-page {
+  min-height: 100vh;
+  padding: 16px 24px 48px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.bookkeeping-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.bookkeeping-back {
+  white-space: nowrap;
+}
+
+.bookkeeping-title {
+  margin: 0;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  color: #4a3d2a;
+}
+
+.bookkeeping-table-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #efe6d4;
+  border-radius: 20px;
+  box-shadow: 0 3px 0 rgba(58, 47, 34, 0.06);
+}
+
+.bookkeeping-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 15px;
+  color: #4a3d2a;
+}
+
+.bookkeeping-table th {
+  text-align: left;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #8a7a63;
+  padding: 14px 12px 10px;
+  border-bottom: 1px solid #efe6d4;
+}
+
+.bookkeeping-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f4eddd;
+}
+
+.bookkeeping-table th:first-child,
+.bookkeeping-table td:first-child {
+  padding-left: 18px;
+}
+
+.bookkeeping-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #3a2f22;
+  background: #fffdf8;
+  border: 2px solid #e6dcc8;
+  border-radius: 12px;
+  padding: 9px 10px;
+  min-height: 44px;
+}
+
+.bookkeeping-delete {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #8a7a63;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.bookkeeping-delete:hover {
+  background: #f1ead9;
+}
+
+.bookkeeping-empty {
+  text-align: center;
+  color: #8a7a63;
+  padding: 28px 12px !important;
+  font-weight: 700;
+}
+
+.bookkeeping-table tfoot td {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  padding: 14px 12px 14px 18px;
+  border-bottom: none;
+  background: #fbf6ea;
+}
+
+.bookkeeping-add {
+  margin-top: 18px;
+}

@@ -4,9 +4,10 @@ import { useLanguage } from '../LanguageContext';
 
 interface Props {
   onClose: () => void;
+  onOpenBookkeeping: () => void;
 }
 
-export default function SettingsDialog({ onClose }: Props) {
+export default function SettingsDialog({ onClose, onOpenBookkeeping }: Props) {
   const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
@@ -40,6 +41,11 @@ export default function SettingsDialog({ onClose }: Props) {
               {l.label}
             </button>
           ))}
+        </div>
+        <div className="settings-section">
+          <button className="settings-action" onClick={onOpenBookkeeping}>
+            {t.bookkeeping}
+          </button>
         </div>
       </div>
     </div>

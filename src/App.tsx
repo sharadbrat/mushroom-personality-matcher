@@ -23,6 +23,8 @@ import './styles/gallery.css';
 import './styles/modal.css';
 import './styles/quiz.css';
 import './styles/matchflow.css';
+import './styles/bookkeeping.css';
+import BookkeepingPage from './components/BookkeepingPage';
 
 const CONFETTI_COLORS = ['#c4703f', '#6b7d4f', '#e0a83a', '#a15c8c', '#4f8ba7'];
 
@@ -43,6 +45,12 @@ export default function App() {
   const { lang: uiLang, t } = useLanguage();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [view, setView] = useState<'gallery' | 'bookkeeping'>('gallery');
+  const openBookkeeping = () => {
+    setSettingsOpen(false);
+    setView('bookkeeping');
+    window.scrollTo(0, 0);
+  };
   const [hideSold, setHideSold] = useState(
     () => window.localStorage.getItem('shroomarium-hide-sold') === '1'
   );
@@ -254,6 +262,14 @@ export default function App() {
     }
   }
 
+  if (view === 'bookkeeping') {
+    return (
+      <div className="app-shell">
+        <BookkeepingPage onBack={() => setView('gallery')} />
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
       <Header
@@ -305,7 +321,7 @@ export default function App() {
           onClose={() => setFiltersOpen(false)}
         />
       )}
-      {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} />}
+      {settingsOpen && <SettingsDialog onClose={() => setSettingsOpen(false)} onOpenBookkeeping={openBookkeeping} />}
     </div>
   );
 }
