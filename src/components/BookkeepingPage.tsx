@@ -59,7 +59,7 @@ export default function BookkeepingPage({ onBack }: Props) {
       editRecord(dayId, r.id, (x) => ({ ...x, items: x.items.filter((i) => i.id !== item.id) }));
 
     return (
-      <div className="bk-item" key={item.id}>
+      <div className={`bk-item bk-item-${item.type}`} key={item.id}>
         {item.type === 'mushroom' && (
           <select
             className="bk-input"
@@ -76,36 +76,30 @@ export default function BookkeepingPage({ onBack }: Props) {
           </select>
         )}
         {item.type === 'bag' && (
-          <div className="bk-bag">
+          <>
             <span className="bk-bag-label">{t.bags}</span>
-            <div className="bk-stepper">
-              <button
-                className="bk-step"
-                aria-label={`${t.bags} −1`}
-                disabled={item.qty <= 1}
-                onClick={() => change({ qty: Math.max(1, item.qty - 1) })}
-              >
-                −
-              </button>
-              <input
-                className="bk-input bk-qty"
-                aria-label={t.bags}
-                type="number"
-                inputMode="numeric"
-                min="1"
-                step="1"
-                value={item.qty}
-                onChange={(e) => change({ qty: Math.max(1, parseInt(e.target.value, 10) || 1) })}
-              />
-              <button
-                className="bk-step"
-                aria-label={`${t.bags} +1`}
-                onClick={() => change({ qty: item.qty + 1 })}
-              >
-                +
-              </button>
-            </div>
-          </div>
+            <button
+              className="bk-b"
+              aria-label={`${t.bags} −1`}
+              disabled={item.qty <= 1}
+              onClick={() => change({ qty: Math.max(1, item.qty - 1) })}
+            >
+              −
+            </button>
+            <input
+              className="bk-input bk-qty"
+              aria-label={t.bags}
+              type="number"
+              inputMode="numeric"
+              min="1"
+              step="1"
+              value={item.qty}
+              onChange={(e) => change({ qty: Math.max(1, parseInt(e.target.value, 10) || 1) })}
+            />
+            <button className="bk-b" aria-label={`${t.bags} +1`} onClick={() => change({ qty: item.qty + 1 })}>
+              +
+            </button>
+          </>
         )}
         {item.type === 'other' && (
           <input
@@ -117,9 +111,11 @@ export default function BookkeepingPage({ onBack }: Props) {
             onChange={(e) => change({ text: e.target.value })}
           />
         )}
-        <button className="bk-icon" aria-label={t.deleteItem} onClick={remove}>
-          −
-        </button>
+        {r.items.length > 1 && (
+          <button className="bk-x" aria-label={t.deleteItem} onClick={remove}>
+            ×
+          </button>
+        )}
       </div>
     );
   };
@@ -172,67 +168,65 @@ export default function BookkeepingPage({ onBack }: Props) {
             {day.records.map((r) => (
               <div className="bk-sale" key={r.id}>
                 <div className="bk-items">{r.items.map((item) => renderItem(day.id, r, item))}</div>
-                <div className="bk-sale-foot">
-                  <div className="bk-adders">
-                    <button onClick={() => addItem(day.id, r.id, 'mushroom')}>+ {t.colMushroom}</button>
-                    <button onClick={() => addItem(day.id, r.id, 'bag')}>+ {t.bags}</button>
-                    <button onClick={() => addItem(day.id, r.id, 'other')}>+ {t.other}</button>
+                <select
+                  className="bk-input bk-add"
+                  aria-label={t.addItem}
+                  value=""
+                  onChange={(e) => e.target.value && addItem(day.id, r.id, e.target.value as SaleItem['type'])}
+                >
+                  <option value="">+</option>
+                  <option value="mushroom">{t.colMushroom}</option>
+                  <option value="bag">{t.bags}</option>
+                  <option value="other">{t.other}</option>
+                </select>
+                <div className="bk-sale-pay">
+                  <div className="bk-money" role="group" aria-label={t.colPrice}>
+                    {PRICE_STEPS.filter((d) => d < 0).map((d) => (
+                      <button
+                        key={d}
+                        className="bk-b bk-b-minus"
+                        aria-label={`${t.colPrice} ${stepLabel(d)}`}
+                        onClick={() => changeRecord(day.id, r.id, { price: fmtPrice(amount(r) + d) })}
+                      >
+                        {stepLabel(d)}
+                      </button>
+                    ))}
+                    <label className="bk-money-value">
+                      <span aria-hidden="true">€</span>
+                      <input
+                        aria-label={t.colPrice}
+                        type="number"
+                        inputMode="decimal"
+                        min="0"
+                        step="0.01"
+                        placeholder="0"
+                        value={r.price}
+                        onChange={(e) => changeRecord(day.id, r.id, { price: e.target.value })}
+                      />
+                    </label>
+                    {PRICE_STEPS.filter((d) => d > 0).map((d) => (
+                      <button
+                        key={d}
+                        className="bk-b bk-b-plus"
+                        aria-label={`${t.colPrice} ${stepLabel(d)}`}
+                        onClick={() => changeRecord(day.id, r.id, { price: fmtPrice(amount(r) + d) })}
+                      >
+                        {stepLabel(d)}
+                      </button>
+                    ))}
                   </div>
-                  <div className="bk-sale-pay">
-                    <div className="bk-money" role="group" aria-label={t.colPrice}>
-                      {PRICE_STEPS.filter((d) => d < 0).map((d) => (
-                        <button
-                          key={d}
-                          className="bk-m bk-m-minus"
-                          aria-label={`${t.colPrice} ${stepLabel(d)}`}
-                          onClick={() => changeRecord(day.id, r.id, { price: fmtPrice(amount(r) + d) })}
-                        >
-                          {stepLabel(d)}
-                        </button>
-                      ))}
-                      <label className="bk-money-value">
-                        <span aria-hidden="true">€</span>
-                        <input
-                          aria-label={t.colPrice}
-                          type="number"
-                          inputMode="decimal"
-                          min="0"
-                          step="0.01"
-                          placeholder="0"
-                          value={r.price}
-                          onChange={(e) => changeRecord(day.id, r.id, { price: e.target.value })}
-                        />
-                      </label>
-                      {PRICE_STEPS.filter((d) => d > 0).map((d) => (
-                        <button
-                          key={d}
-                          className="bk-m bk-m-plus"
-                          aria-label={`${t.colPrice} ${stepLabel(d)}`}
-                          onClick={() => changeRecord(day.id, r.id, { price: fmtPrice(amount(r) + d) })}
-                        >
-                          {stepLabel(d)}
-                        </button>
-                      ))}
-                    </div>
-                    <select
-                      className="bk-input bk-pay"
-                      aria-label={t.colPayment}
-                      value={r.payment}
-                      onChange={(e) =>
-                        changeRecord(day.id, r.id, { payment: e.target.value as PaymentMethod })
-                      }
-                    >
-                      <option value="card">{t.payCard}</option>
-                      <option value="cash">{t.payCash}</option>
-                    </select>
-                    <button
-                      className="bk-icon"
-                      aria-label={t.deleteRecord}
-                      onClick={() => deleteRecord(day.id, r.id)}
-                    >
-                      ✕
-                    </button>
-                  </div>
+                  <select
+                    className="bk-input bk-pay"
+                    aria-label={t.colPayment}
+                    value={r.payment}
+                    onChange={(e) => changeRecord(day.id, r.id, { payment: e.target.value as PaymentMethod })}
+                  >
+                    <option value="card">{t.payCard}</option>
+                    <option value="cash">{t.payCash}</option>
+                  </select>
+                  <button className="bk-x" aria-label={t.deleteRecord} onClick={() => deleteRecord(day.id, r.id)}>
+                    ✕
+                  </button>
                 </div>
               </div>
             ))}
