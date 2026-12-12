@@ -20,40 +20,52 @@
 }
 
 .trait-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.trait-group-card {
+  border: 2px solid;
+  border-radius: 22px;
+  padding: 18px 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-bottom: 32px;
+  gap: 14px;
 }
 
 .trait-group-label {
-  font-size: 12px;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 18px;
   font-weight: 800;
-  color: #a89a80;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  line-height: 1.15;
 }
 
 .trait-chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .trait-chip {
   font-size: 14px;
   font-weight: 700;
-  padding: 10px 18px;
+  padding: 8px 14px;
   border-radius: 999px;
   border: 2px solid #e6dcc8;
   background: #ffffff;
   color: #4a3d2a;
+  cursor: pointer;
 }
 
-.trait-chip--active {
-  background: #6b7d4f;
-  color: #fff;
-  border-color: #6b7d4f;
+@media (max-width: 600px) {
+  .match-flow-content {
+    padding: 52px 18px 28px;
+  }
+  .trait-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .confirm-button {

@@ -1,5 +1,6 @@
 import type { Mushroom } from '../types';
 import { useLanguage } from '../LanguageContext';
+import { chipStyle } from '../utils';
 
 interface Props {
   mushroom: Mushroom;
@@ -26,7 +27,7 @@ export default function MushroomDetail({ mushroom, sold, onToggleSold, onStartTe
         <div className="detail-description">{mushroom.description}</div>
         <div className="detail-tags">
           {mushroom.tags.map((tag) => (
-            <div className="tag-chip" key={tag}>{traitLabel(tag)}</div>
+            <div className="tag-chip" key={tag} style={chipStyle(tag)}>{traitLabel(tag)}</div>
           ))}
         </div>
         <div className="detail-actions">

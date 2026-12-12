@@ -1,6 +1,7 @@
 import type { Mushroom } from '../types';
 import { CARD_FOCUS } from '../data/cardFocus';
 import { useLanguage } from '../LanguageContext';
+import { chipStyle } from '../utils';
 
 interface Props {
   mushroom: Mushroom;
@@ -31,7 +32,7 @@ export default function MushroomCard({ mushroom, sold, onOpen }: Props) {
         <div className="mushroom-card-description">{mushroom.description}</div>
         <div className="tag-row">
           {mushroom.tags.map((tag) => (
-            <div className="tag-chip" key={tag}>{traitLabel(tag)}</div>
+            <div className="tag-chip" key={tag} style={chipStyle(tag)}>{traitLabel(tag)}</div>
           ))}
         </div>
       </div>
