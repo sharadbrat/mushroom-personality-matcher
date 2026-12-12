@@ -9,8 +9,8 @@ interface Props {
 export default function MatchFlowModal({ onClose, children }: Props) {
   const { t } = useLanguage();
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-panel modal-panel--narrow" onClick={(e) => e.stopPropagation()}>
+    <div className="modal-overlay">
+      <div className="modal-panel modal-panel--narrow">
         <button className="modal-close" onClick={onClose} aria-label={t.close}>✕</button>
         {children}
       </div>

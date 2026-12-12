@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useLanguage } from '../LanguageContext';
 
 interface Props {
@@ -10,22 +9,13 @@ interface Props {
 export default function FilterDialog({ hideSold, onHideSoldChange, onClose }: Props) {
   const { t } = useLanguage();
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
   return (
-    <div className="modal-overlay settings-overlay" onClick={onClose}>
+    <div className="modal-overlay settings-overlay">
       <div
         className="modal-panel settings-panel"
         role="dialog"
         aria-modal="true"
         aria-labelledby="filter-title"
-        onClick={(e) => e.stopPropagation()}
       >
         <button className="modal-close" onClick={onClose} aria-label={t.close}>✕</button>
         <div className="settings-title" id="filter-title">{t.filters}</div>
