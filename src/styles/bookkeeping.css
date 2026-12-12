@@ -77,81 +77,6 @@
   color: #8a7a63;
 }
 
-.bk-items {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.bk-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 32px;
-  gap: 4px;
-  align-items: center;
-}
-
-.bk-bag {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #4a3d2a;
-}
-
-.bk-bag-label {
-  flex: 1;
-}
-
-.bk-stepper {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.bk-input.bk-qty {
-  width: 56px;
-  flex: none;
-  text-align: center;
-  padding: 0 2px;
-}
-
-.bk-step {
-  flex: none;
-  min-width: 36px;
-  height: 36px;
-  padding: 0 6px;
-  border: 1.5px solid #e6dcc8;
-  border-radius: 9px;
-  background: #f6f1e3;
-  color: #4a3d2a;
-  font-family: 'Baloo 2', sans-serif;
-  font-weight: 700;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.bk-step:active:not(:disabled) {
-  background: #e8dfc8;
-}
-
-.bk-step:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.bk-adders button {
-  background: #f6f1e3;
-  border: 1px solid #e6dcc8;
-  border-radius: 999px;
-  color: #6b5c42;
-  font-family: 'Baloo 2', sans-serif;
-  font-weight: 700;
-  font-size: 12px;
-  padding: 3px 10px;
-  cursor: pointer;
-}
 
 .bk-input {
   box-sizing: border-box;
@@ -201,49 +126,60 @@
   cursor: pointer;
 }
 
-/* One sale is one line: items, a small + to add more, then price, payment and delete. */
+/* One sale: a top row with the add button on the left and the price on the right,
+   then one line per item. */
 .bk-sale {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
-  padding: 5px 8px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
   border-bottom: 1px solid #f4eddd;
 }
 
+.bk-sale-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 6px;
+}
+
 .bk-items {
-  display: contents;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .bk-item {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
-.bk-item-mushroom {
+.bk-input.bk-kind {
   flex: 0 1 30%;
-  min-width: 108px;
+  min-width: 120px;
 }
 
-.bk-item-mushroom .bk-input {
-  width: 100%;
+.bk-item-other .bk-input:not(.bk-kind) {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 260px;
 }
 
-.bk-item-other {
-  flex: 0 1 130px;
-}
-
-.bk-item-other .bk-input {
-  width: 100%;
-}
-
-.bk-bag-label {
-  font-size: 12px;
+.bk-add-item {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid #e6dcc8;
+  border-radius: 999px;
+  background: #f6f1e3;
+  color: #6b5c42;
+  font-family: 'Baloo 2', sans-serif;
   font-weight: 700;
-  color: #4a3d2a;
-  margin-right: 1px;
+  font-size: 12px;
+  cursor: pointer;
 }
+
 
 .bk-input.bk-qty {
   width: 36px;
@@ -257,15 +193,6 @@
 .bk-input.bk-qty::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
-}
-
-.bk-input.bk-add {
-  width: 34px;
-  padding: 0 2px;
-  font-weight: 800;
-  text-align: center;
-  color: #6b7d4f;
-  background: #f6f1e3;
 }
 
 .bk-input.bk-pay {
@@ -378,7 +305,7 @@
 }
 
 @media (max-width: 560px) {
-  .bk-item-mushroom {
+  .bk-input.bk-kind {
     flex: 1 1 50%;
   }
   .bk-sale-pay {
