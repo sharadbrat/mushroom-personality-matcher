@@ -10,52 +10,101 @@ export interface BookkeepingRecord {
   payment: PaymentMethod;
 }
 
-const STORAGE_KEY = 'mushroom-bookkeeping-records';
+// One market day: a date and every sale made that day.
+export interface BookkeepingDay {
+  id: string;
+  date: string; // YYYY-MM-DD
+  records: BookkeepingRecord[];
+}
 
-function loadRecords(): BookkeepingRecord[] {
+const STORAGE_KEY = 'mushroom-bookkeeping-days';
+// The first version stored one flat list with no dates.
+const LEGACY_KEY = 'mushroom-bookkeeping-records';
+
+export function todayISO(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+
+function readArray(key: string): any[] | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : null;
   } catch {
-    return [];
+    return null;
   }
 }
 
-function save(records: BookkeepingRecord[]) {
+function loadDays(): BookkeepingDay[] {
+  const days = readArray(STORAGE_KEY);
+  if (days) return days;
+  // Move old undated records into one day so nothing is lost.
+  const legacy = readArray(LEGACY_KEY);
+  if (legacy && legacy.length > 0) {
+    return [{ id: newId(), date: todayISO(), records: legacy }];
+  }
+  return [];
+}
+
+function save(days: BookkeepingDay[]) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(days));
   } catch {
     // localStorage unavailable. Records just won't persist.
   }
 }
 
 export function useBookkeeping() {
-  const [records, setRecords] = useState<BookkeepingRecord[]>(loadRecords);
+  const [days, setDays] = useState<BookkeepingDay[]>(loadDays);
 
-  const update = useCallback((fn: (prev: BookkeepingRecord[]) => BookkeepingRecord[]) => {
-    setRecords((prev) => {
+  const update = useCallback((fn: (prev: BookkeepingDay[]) => BookkeepingDay[]) => {
+    setDays((prev) => {
       const next = fn(prev);
       save(next);
       return next;
     });
   }, []);
 
-  const addRecord = useCallback(() => {
-    const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-    update((prev) => [...prev, { id, mushroomId: '', price: '', payment: 'card' }]);
-  }, [update]);
+  const addDay = useCallback(
+    () => update((prev) => [...prev, { id: newId(), date: todayISO(), records: [] }]),
+    [update]
+  );
+
+  const changeDate = useCallback(
+    (dayId: string, date: string) =>
+      update((prev) => prev.map((d) => (d.id === dayId ? { ...d, date } : d))),
+    [update]
+  );
+
+  const deleteDay = useCallback(
+    (dayId: string) => update((prev) => prev.filter((d) => d.id !== dayId)),
+    [update]
+  );
+
+  const mapDay = (dayId: string, fn: (r: BookkeepingRecord[]) => BookkeepingRecord[]) =>
+    update((prev) => prev.map((d) => (d.id === dayId ? { ...d, records: fn(d.records) } : d)));
+
+  const addRecord = useCallback(
+    (dayId: string) =>
+      mapDay(dayId, (r) => [...r, { id: newId(), mushroomId: '', price: '', payment: 'card' }]),
+    [update]
+  );
 
   const changeRecord = useCallback(
-    (id: string, patch: Partial<Omit<BookkeepingRecord, 'id'>>) =>
-      update((prev) => prev.map((r) => (r.id === id ? { ...r, ...patch } : r))),
+    (dayId: string, id: string, patch: Partial<Omit<BookkeepingRecord, 'id'>>) =>
+      mapDay(dayId, (r) => r.map((x) => (x.id === id ? { ...x, ...patch } : x))),
     [update]
   );
 
   const deleteRecord = useCallback(
-    (id: string) => update((prev) => prev.filter((r) => r.id !== id)),
+    (dayId: string, id: string) => mapDay(dayId, (r) => r.filter((x) => x.id !== id)),
     [update]
   );
 
-  return { records, addRecord, changeRecord, deleteRecord };
+  return { days, addDay, changeDate, deleteDay, addRecord, changeRecord, deleteRecord };
 }
