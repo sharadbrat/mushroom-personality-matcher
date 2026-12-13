@@ -109,15 +109,15 @@
 }
 
 .reveal-phase {
-  padding: 70px 48px 56px;
+  padding: 40px 48px 36px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
+  gap: 28px;
   min-height: 480px;
   position: relative;
   overflow: hidden;
+  color: #fff8e6;
+  background: radial-gradient(ellipse at 28% 40%, #3f7a45 0%, #1d3a20 55%, #10200f 100%);
 }
 
 .reveal-confetti-piece {
@@ -128,71 +128,162 @@
   border-radius: 2px;
 }
 
-.reveal-eyebrow {
-  font-size: 15px;
-  font-weight: 800;
-  color: #6b7d4f;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.reveal-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
   z-index: 2;
+}
+
+.reveal-photo {
+  position: relative;
+  flex: none;
+  width: min(380px, 38vw);
+  aspect-ratio: 1;
+}
+
+.reveal-photo::before {
+  content: '';
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 194, 0.55), rgba(255, 240, 194, 0) 70%);
+}
+
+.reveal-mushroom-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 32px;
+  background: #6b8031;
+  border: 4px solid #f3d27a;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+
+.reveal-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reveal-eyebrow {
+  font-size: 17px;
+  font-weight: 800;
+  color: #f3d27a;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.reveal-score {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 20px;
 }
 
 .reveal-pct {
   font-family: 'Baloo 2', sans-serif;
   font-weight: 800;
-  font-size: 64px;
-  color: #4a3d2a;
+  font-size: 112px;
+  line-height: 0.9;
+  color: #fff8e6;
+  text-shadow: 0 0 40px rgba(243, 210, 122, 0.8), 0 6px 0 #a77b0c;
   animation: popIn 0.5s ease;
-  z-index: 2;
-}
-
-.reveal-message {
-  font-size: 18px;
-  font-weight: 700;
-  color: #5c4f3c;
-  text-align: center;
-  max-width: 460px;
-  z-index: 2;
-}
-
-.reveal-mushroom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  z-index: 2;
-}
-
-.reveal-mushroom-image {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #ffffff;
-  box-shadow: 0 3px 0 rgba(58, 47, 34, 0.06), 0 8px 20px rgba(58, 47, 34, 0.08);
 }
 
 .reveal-mushroom-name {
   font-family: 'Baloo 2', sans-serif;
   font-weight: 800;
-  font-size: 20px;
-  color: #4a3d2a;
-  margin-top: 4px;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.reveal-catchphrase {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #f3d27a;
+}
+
+.reveal-message {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  opacity: 0.92;
+  max-width: 480px;
 }
 
 .reveal-mushroom-tags {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
+  gap: 8px;
   margin-top: 4px;
+}
+
+.reveal-mushroom-tags .tag-chip {
+  font-size: 16px;
+  padding: 6px 16px;
 }
 
 .reveal-actions {
   display: flex;
   gap: 14px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 20px;
   z-index: 2;
+}
+
+.reveal-actions button {
+  flex: 1;
+  min-height: 60px;
+  padding: 0 20px;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  border-radius: 18px;
+  cursor: pointer;
+}
+
+.reveal-actions .primary-button {
+  background: #f3d27a;
+  color: #3a2c08;
+  border: none;
+  box-shadow: 0 4px 0 #a77b0c;
+}
+
+.reveal-actions .secondary-button {
+  background: transparent;
+  color: #fff8e6;
+  border: 2px solid rgba(255, 248, 230, 0.5);
+}
+
+@media (max-width: 760px) {
+  .reveal-phase {
+    padding: 56px 20px 24px;
+  }
+  .reveal-main {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .reveal-photo {
+    width: min(300px, 70vw);
+  }
+  .reveal-info {
+    align-items: center;
+    text-align: center;
+  }
+  .reveal-score {
+    justify-content: center;
+  }
+  .reveal-pct {
+    font-size: 84px;
+  }
+  .reveal-mushroom-tags {
+    justify-content: center;
+  }
+  .reveal-actions {
+    flex-direction: column;
+  }
 }

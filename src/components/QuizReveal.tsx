@@ -24,20 +24,27 @@ export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onC
           style={{ left: `${c.left}%`, background: c.color, animation: `confettiFall ${c.duration}s ease-in ${c.delay}s infinite` }}
         />
       ))}
-      <div className="reveal-eyebrow">{t.revealEyebrow}</div>
-      <div className="reveal-pct">{matchPct}%</div>
-      <div className="reveal-message">
-        {lang === 'ru'
-          ? REVEAL_MESSAGES_RU[messageIndex % REVEAL_MESSAGES_RU.length]
-          : t.revealMessage(mushroom.name)}
-      </div>
-      <div className="reveal-mushroom">
-        <img className="reveal-mushroom-image" src={mushroom.image} alt={mushroom.name} />
-        <div className="reveal-mushroom-name">{mushroom.name}</div>
-        <div className="reveal-mushroom-tags">
-          {mushroom.tags.map((tag) => (
-            <span key={tag} className="tag-chip" style={chipStyle(tag)}>{lang === 'ru' ? TRAIT_RU[tag] ?? tag : tag}</span>
-          ))}
+      <div className="reveal-main">
+        <div className="reveal-photo">
+          <img className="reveal-mushroom-image" src={mushroom.image} alt={mushroom.name} />
+        </div>
+        <div className="reveal-info">
+          <div className="reveal-eyebrow">★ {t.revealEyebrow} ★</div>
+          <div className="reveal-score">
+            <div className="reveal-pct">{matchPct}%</div>
+            <div className="reveal-mushroom-name">{mushroom.name}</div>
+          </div>
+          {mushroom.description && <div className="reveal-catchphrase">“{mushroom.description}”</div>}
+          <div className="reveal-message">
+            {lang === 'ru'
+              ? REVEAL_MESSAGES_RU[messageIndex % REVEAL_MESSAGES_RU.length]
+              : t.revealMessage(mushroom.name)}
+          </div>
+          <div className="reveal-mushroom-tags">
+            {mushroom.tags.map((tag) => (
+              <span key={tag} className="tag-chip" style={chipStyle(tag)}>{lang === 'ru' ? TRAIT_RU[tag] ?? tag : tag}</span>
+            ))}
+          </div>
         </div>
       </div>
       <div className="reveal-actions">
