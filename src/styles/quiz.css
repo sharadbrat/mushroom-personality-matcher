@@ -109,11 +109,12 @@
 }
 
 .reveal-phase {
-  padding: 40px 48px 36px;
+  padding: 56px 96px 40px;
   display: flex;
   flex-direction: column;
   gap: 28px;
-  min-height: 480px;
+  min-height: 100%;
+  box-sizing: border-box;
   position: relative;
   overflow: hidden;
   color: #fff8e6;
@@ -129,6 +130,7 @@
 }
 
 .reveal-main {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -139,7 +141,7 @@
 .reveal-photo {
   position: relative;
   flex: none;
-  width: min(380px, 38vw);
+  width: min(520px, 42vw, 60vh);
   aspect-ratio: 1;
 }
 
@@ -188,7 +190,7 @@
 .reveal-pct {
   font-family: 'Baloo 2', sans-serif;
   font-weight: 800;
-  font-size: 112px;
+  font-size: clamp(96px, 14vw, 150px);
   line-height: 0.9;
   color: #fff8e6;
   text-shadow: 0 0 40px rgba(243, 210, 122, 0.8), 0 6px 0 #a77b0c;
@@ -261,7 +263,7 @@
 
 @media (max-width: 760px) {
   .reveal-phase {
-    padding: 56px 20px 24px;
+    padding: 64px 20px 24px;
   }
   .reveal-main {
     flex-direction: column;
