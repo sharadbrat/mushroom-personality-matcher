@@ -281,7 +281,7 @@ const DESCRIPTIONS: Record<string, string> = {
   гриборис_ёлкин: 'Веселье приносит и вкус бодрящий! Праздник с грибом всегда настоящий!',
   грибрагим: 'желает вам огрибенного года!',
   грибусик: 'Small, round, and pleased about it.',
-  tranquilliam: 'Особенный гриб для особенного человека',
+  tranquilliam: 'A special mushroom for a special person.',
 };
 
 // Two-photo mushrooms (e.g. fungary_1.png / fungary_2.png) are separate clay
