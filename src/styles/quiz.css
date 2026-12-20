@@ -194,7 +194,7 @@
   line-height: 0.9;
   color: #fff8e6;
   text-shadow: 0 0 40px rgba(243, 210, 122, 0.8), 0 6px 0 #a77b0c;
-  animation: popIn 0.5s ease;
+  font-variant-numeric: tabular-nums;
 }
 
 .reveal-mushroom-name {
