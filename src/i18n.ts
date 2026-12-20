@@ -108,6 +108,10 @@ export const UI_TEXT = {
     adoptQrAlt: 'QR code for the adoption certificate',
     adoptQrHint: 'Scan with your phone camera',
     adoptQrWaiting: 'Type a name and your QR code appears here.',
+    luckyButton: 'Feeling lucky',
+    luckySpinning: 'Finding your mushroom...',
+    luckyFound: 'Meet your mushroom!',
+    luckyDetails: 'See details',
     noDays: 'No days yet. Add a market day, then add its sales.',
   },
   ru: {
@@ -164,6 +168,10 @@ export const UI_TEXT = {
     adoptQrAlt: 'QR-код сертификата усыновления',
     adoptQrHint: 'Наведите камеру телефона',
     adoptQrWaiting: 'Введите имя, и здесь появится QR-код.',
+    luckyButton: 'Мне повезёт',
+    luckySpinning: 'Ищем ваш гриб...',
+    luckyFound: 'Знакомьтесь, ваш гриб!',
+    luckyDetails: 'Подробнее',
     noDays: 'Дней пока нет. Добавьте день на рынке, затем его продажи.',
   },
   nl: {
@@ -220,6 +228,10 @@ export const UI_TEXT = {
     adoptQrAlt: 'QR-code voor het adoptiecertificaat',
     adoptQrHint: 'Scan met de camera van je telefoon',
     adoptQrWaiting: 'Typ een naam en je QR-code verschijnt hier.',
+    luckyButton: 'Ik heb geluk',
+    luckySpinning: 'We zoeken jouw paddenstoel...',
+    luckyFound: 'Maak kennis met je paddenstoel!',
+    luckyDetails: 'Bekijk details',
     noDays: 'Nog geen dagen. Voeg een marktdag toe en daarna de verkopen.',
   },
 } as const;

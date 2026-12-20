@@ -220,3 +220,19 @@
     gap: 10px;
   }
 }
+
+.lucky-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f3d27a;
+  color: #3a2c08;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid #e0b94a;
+  cursor: pointer;
+  white-space: nowrap;
+}

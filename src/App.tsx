@@ -16,6 +16,7 @@ import { useLanguage } from './LanguageContext';
 import SettingsButton from './components/SettingsButton';
 import SettingsDialog from './components/SettingsDialog';
 import FilterDialog from './components/FilterDialog';
+import LuckyDialog from './components/LuckyDialog';
 import { buildTraitGroups, fuzzyMatch, pickMatchPct, pickQuizQuestions } from './utils';
 import { useSoldMushrooms } from './hooks/useSoldMushrooms';
 import type { ConfettiPiece, Mushroom, Question, QuizPhase, QuizMode, MatchFlowPhase } from './types';
@@ -46,6 +47,7 @@ export default function App() {
   const { lang: uiLang, t } = useLanguage();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [luckyOpen, setLuckyOpen] = useState(false);
   const [view, setView] = useState<'gallery' | 'bookkeeping'>('gallery');
   const openBookkeeping = () => {
     setSettingsOpen(false);
@@ -101,6 +103,12 @@ export default function App() {
     setQIndex(0);
     setLoadingPct(0);
   };
+
+  // The lucky pick only draws mushrooms that are still for sale.
+  const luckyPool = useMemo(() => {
+    const free = mushrooms.filter((m) => !soldIds.includes(m.id));
+    return free.length ? free : mushrooms;
+  }, [soldIds]);
 
   const openCard = (m: { id: string }) => {
     setSelectedId(m.id);
@@ -286,6 +294,7 @@ export default function App() {
         onQueryChange={setQuery}
         onFindMushroom={openMatchFlow}
         onOpenFilters={() => setFiltersOpen(true)}
+        onLucky={() => setLuckyOpen(true)}
         filtersActive={hideSold}
       />
       <MushroomGrid mushrooms={filtered} soldIds={soldIds} onOpen={openCard} />
@@ -323,6 +332,16 @@ export default function App() {
         </MatchFlowModal>
       )}
       <SettingsButton label={t.settings} onClick={() => setSettingsOpen(true)} />
+      {luckyOpen && (
+        <LuckyDialog
+          pool={luckyPool}
+          onClose={() => setLuckyOpen(false)}
+          onOpenDetails={(m) => {
+            setLuckyOpen(false);
+            openCard(m);
+          }}
+        />
+      )}
       {filtersOpen && (
         <FilterDialog
           hideSold={hideSold}
