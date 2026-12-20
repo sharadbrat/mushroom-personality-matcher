@@ -128,7 +128,7 @@ const TRAITS: Record<string, [string, string, string]> = {
   timmy: ['playful', 'friendly', 'curious'],
   tofu: ['curious', 'friendly', 'gentle'],
   tove: ['chill', 'serene', 'sleepy'],
-  tranquilliam: ['serene', 'quiet', 'wise'],
+  chillbert_mcclaus: ['serene', 'quiet', 'wise'],
   troy: ['calm', 'friendly', 'gentle'],
   twix: ['calm', 'cozy', 'sweet'],
   victor: ['angry', 'grumpy', 'stubborn'],
@@ -141,7 +141,7 @@ const TRAITS: Record<string, [string, string, string]> = {
   гриборис_ёлкин: ['mysterious', 'wise', 'serious'],
   грибрагим: ['sassy', 'sleepy', 'playful'],
   грибусик: ['cheerful', 'sweet', 'curious'],
-  григорь: ['quirky', 'surprised', 'sweet'],
+  tranquilliam: ['quirky', 'surprised', 'sweet'],
 };
 
 const DESCRIPTIONS: Record<string, string> = {
@@ -269,7 +269,7 @@ const DESCRIPTIONS: Record<string, string> = {
   timmy: 'Little guy, big blue hat, zero worries.',
   tofu: 'Goes well with literally everyone.',
   tove: 'Basically already asleep.',
-  tranquilliam: 'Shiitake it easy',
+  chillbert_mcclaus: 'Shiitake it easy',
   troy: 'Named after a legendary siege. Personally avoids conflict.',
   twix: 'Snack-sized comfort.',
   victor: 'Won the argument. Still mad.',
@@ -281,7 +281,7 @@ const DESCRIPTIONS: Record<string, string> = {
   гриборис_ёлкин: 'Веселье приносит и вкус бодрящий! Праздник с грибом всегда настоящий!',
   грибрагим: 'желает вам огрибенного года!',
   грибусик: 'Small, round, and pleased about it.',
-  григорь: 'Особенный гриб для особенного человека',
+  tranquilliam: 'Особенный гриб для особенного человека',
 };
 
 // Two-photo mushrooms (e.g. fungary_1.png / fungary_2.png) are separate clay

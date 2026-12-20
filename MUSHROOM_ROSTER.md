@@ -162,7 +162,8 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Timmy | New | playful · friendly · curious | Little guy, big blue hat, zero worries. |
 | Tofu | Restored | curious · friendly · gentle | Goes well with literally everyone. |
 | Tove | Restored | chill · serene · sleepy | Basically already asleep. |
-| Tranquilliam | New | serene · quiet · wise | Shiitake it easy |
+| Chillbert Mcclaus | New | serene · quiet · wise | Shiitake it easy |
+| Tranquilliam | New | quirky · surprised · sweet | Особенный гриб для особенного человека |
 | Troy | New | calm · friendly · gentle | Named after a legendary siege. Personally avoids conflict. |
 | Twix | Restored | calm · cozy · sweet | Snack-sized comfort. |
 | Victor | Restored | angry · grumpy · stubborn | Won the argument. Still mad. |
