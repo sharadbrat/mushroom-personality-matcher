@@ -1,12 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { GROUP_RU, TRAIT_RU, UI_TEXT, type Lang } from './i18n';
+import { GROUP_LABELS, TRAIT_LABELS, UI_TEXT, type Lang } from './i18n';
 
 const STORAGE_KEY = 'shroomarium-lang';
 
 function loadLang(): Lang {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'en' || saved === 'ru') return saved;
+    if (saved === 'en' || saved === 'ru' || saved === 'nl') return saved;
   } catch {
     /* storage unavailable: use English */
   }
@@ -44,8 +44,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       lang,
       setLang,
       t: UI_TEXT[lang],
-      traitLabel: (trait) => (lang === 'ru' ? TRAIT_RU[trait] ?? trait : trait),
-      groupLabel: (label) => (lang === 'ru' ? GROUP_RU[label] ?? label : label),
+      traitLabel: (trait) => TRAIT_LABELS[lang]?.[trait] ?? trait,
+      groupLabel: (label) => GROUP_LABELS[lang]?.[label] ?? label,
     }),
     [lang, setLang]
   );

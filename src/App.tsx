@@ -9,6 +9,7 @@ import MatchFlowModal from './components/MatchFlowModal';
 import TraitPicker from './components/TraitPicker';
 import MatchResults from './components/MatchResults';
 import { mushrooms, questions } from './data/mushrooms';
+import { questionsNl } from './data/questionsNl';
 import { compatQuestionSets } from './data/compatQuestions';
 import { QUIZ_TEXT, REVEAL_MESSAGES_RU } from './i18n';
 import { useLanguage } from './LanguageContext';
@@ -132,7 +133,7 @@ export default function App() {
 
   const startQuiz = (m: QuizMode) => {
     setMode(m);
-    setQuizQuestions(m === 'compat' ? nextCompatSet() : pickQuizQuestions(questions, 5));
+    setQuizQuestions(m === 'compat' ? nextCompatSet() : pickQuizQuestions(uiLang === 'nl' ? questionsNl : questions, 5));
     setPhase('question');
     setQIndex(0);
     setLoadingPct(0);

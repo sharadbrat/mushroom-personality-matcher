@@ -1,7 +1,7 @@
-export type Lang = 'en' | 'ru';
+export type Lang = 'en' | 'ru' | 'nl';
 
-// Text for the quiz screens. The personality test uses 'en'; the compatibility
-// test uses 'ru'. Keep the two objects in the same shape.
+// Text for the quiz screens. The personality test follows the language setting
+// (en or nl); the compatibility test uses 'ru'. Keep the objects in the same shape.
 export const QUIZ_TEXT = {
   en: {
     questionEyebrow: (n: number, total: number) => `Question ${n} of ${total}`,
@@ -25,6 +25,17 @@ export const QUIZ_TEXT = {
     back: 'Назад к грибам',
     backToMushroom: (name: string) => `Назад к грибу ${name}`,
   },
+  nl: {
+    questionEyebrow: (n: number, total: number) => `Vraag ${n} van ${total}`,
+    loadingTitle: 'Persoonlijkheid herkennen, even rekenen...',
+    loadingSubtitle: 'Hou je klei alsjeblieft stil',
+    revealEyebrow: 'Het is een match!',
+    revealMessage: (name: string) =>
+      `Jij en ${name} zijn van dezelfde klei gemaakt. Vriendschap: officieel gesticht.`,
+    retake: 'Nog een keer',
+    back: 'Terug naar de paddenstoelen',
+    backToMushroom: (name: string) => `Terug naar ${name}`,
+  },
 } as const;
 
 // The Russian test ends with one of these. The result screen picks one at random.
@@ -37,6 +48,7 @@ export const REVEAL_MESSAGES_RU = [
 export const LANGUAGES: { code: Lang; label: string }[] = [
   { code: 'en', label: 'English' },
   { code: 'ru', label: 'Русский' },
+  { code: 'nl', label: 'Nederlands' },
 ];
 
 // Text for the page around the quizzes (header, cards, dialogs).
@@ -134,6 +146,52 @@ export const UI_TEXT = {
     confirmDeleteDay: 'Удалить этот день и все его записи?',
     noDays: 'Дней пока нет. Добавьте день на рынке, затем его продажи.',
   },
+  nl: {
+    searchPlaceholder: 'Zoeken',
+    findMyMushroomLink: 'Weet ik niet',
+    gridEmpty: 'Geen paddenstoelen met die naam. Probeer een andere zoekopdracht.',
+    sold: 'Verkocht',
+    startTest: 'Doe de persoonlijkheidstest',
+    soldMessage: 'Deze paddenstoel heeft zijn mens al gevonden.',
+    markAvailable: 'Markeer als beschikbaar',
+    markSold: 'Markeer als verkocht',
+    matchTitle: 'Hoe ben jij?',
+    matchSubtitle: (n: number) =>
+      `Kies minstens 3 eigenschappen en we zoeken je dichtstbijzijnde kleimatch — ${n} gekozen`,
+    findMyMushroomButton: 'Vind mijn paddenstoel',
+    matchLoadingSubtitle: 'We vergelijken je eigenschappen met alle paddenstoelen in het bos',
+    resultsTitle: 'Jouw beste matches',
+    resultsSubtitle: 'Gerangschikt op gedeelde eigenschappen',
+    sharedTraits: (shared: number, total: number) => `${shared} van ${total} eigenschappen gedeeld`,
+    resultsEmpty: 'Geen overlap gevonden met die eigenschappen — probeer een andere mix.',
+    close: 'Sluiten',
+    filters: 'Filters',
+    filterButton: 'Filter',
+    hideSold: 'Verberg verkochte paddenstoelen',
+    hideSoldHint: 'Ze blijven in de catalogus. Ze staan alleen niet in de lijst.',
+    settings: 'Instellingen',
+    language: 'Taal',
+    bookkeeping: 'Boekhouding',
+    back: 'Terug',
+    colMushroom: 'Paddenstoel',
+    colPrice: 'Prijs (€)',
+    colPayment: 'Betaling',
+    selectMushroom: 'Kies een item',
+    payCard: 'Pin',
+    payCash: 'Contant',
+    addDay: 'Dag toevoegen',
+    addEntry: 'Verkoop toevoegen',
+    colDate: 'Datum',
+    deleteRecord: 'Verkoop verwijderen',
+    deleteItem: 'Item verwijderen',
+    bags: 'Zakjes',
+    addItem: 'Item toevoegen',
+    other: 'Anders',
+    otherPlaceholder: 'Anders: beschrijf het',
+    deleteDay: 'Dag verwijderen',
+    confirmDeleteDay: 'Deze dag en alle verkopen verwijderen?',
+    noDays: 'Nog geen dagen. Voeg een marktdag toe en daarna de verkopen.',
+  },
 } as const;
 
 // Trait words stay English in the data (matching uses them); this only changes
@@ -155,3 +213,25 @@ export const GROUP_RU: Record<string, string> = {
   'Calm & Grounded': 'Спокойные и уравновешенные',
   'Careful & Steady': 'Осторожные и стойкие',
 };
+
+export const TRAIT_NL: Record<string, string> = {
+  confident: 'zelfverzekerd', playful: 'speels', sassy: 'brutaal', energetic: 'energiek',
+  silly: 'gek', surprised: 'verrast', alert: 'alert', curious: 'nieuwsgierig',
+  cheerful: 'vrolijk', happy: 'blij', friendly: 'vriendelijk', sweet: 'lief',
+  gentle: 'zachtaardig', cozy: 'gezellig', calm: 'rustig', serene: 'sereen',
+  sleepy: 'slaperig', dreamy: 'dromerig', chill: 'relaxed', quiet: 'stil',
+  mysterious: 'mysterieus', wise: 'wijs', grumpy: 'chagrijnig', stubborn: 'koppig',
+  serious: 'serieus', angry: 'boos', sad: 'verdrietig', frustrated: 'gefrustreerd',
+  nervous: 'zenuwachtig', quirky: 'eigenzinnig',
+};
+
+export const GROUP_NL: Record<string, string> = {
+  'Bold & Energetic': 'Stoer en energiek',
+  'Warm & Social': 'Warm en sociaal',
+  'Calm & Grounded': 'Rustig en nuchter',
+  'Careful & Steady': 'Voorzichtig en standvastig',
+};
+
+// Shown trait and group words per language. English shows the data words as they are.
+export const TRAIT_LABELS: Partial<Record<Lang, Record<string, string>>> = { ru: TRAIT_RU, nl: TRAIT_NL };
+export const GROUP_LABELS: Partial<Record<Lang, Record<string, string>>> = { ru: GROUP_RU, nl: GROUP_NL };

@@ -1,5 +1,5 @@
 import type { ConfettiPiece, Mushroom } from '../types';
-import { QUIZ_TEXT, REVEAL_MESSAGES_RU, TRAIT_RU, type Lang } from '../i18n';
+import { QUIZ_TEXT, REVEAL_MESSAGES_RU, TRAIT_LABELS, type Lang } from '../i18n';
 import { chipStyle } from '../utils';
 
 interface Props {
@@ -42,7 +42,7 @@ export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onC
           </div>
           <div className="reveal-mushroom-tags">
             {mushroom.tags.map((tag) => (
-              <span key={tag} className="tag-chip" style={chipStyle(tag)}>{lang === 'ru' ? TRAIT_RU[tag] ?? tag : tag}</span>
+              <span key={tag} className="tag-chip" style={chipStyle(tag)}>{TRAIT_LABELS[lang]?.[tag] ?? tag}</span>
             ))}
           </div>
         </div>

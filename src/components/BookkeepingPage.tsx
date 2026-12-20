@@ -40,7 +40,7 @@ export default function BookkeepingPage({ onBack }: Props) {
     () => [...days].sort((a, b) => b.date.localeCompare(a.date)),
     [days]
   );
-  const money = new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : 'en-IE', {
+  const money = new Intl.NumberFormat(lang === 'ru' ? 'ru-RU' : lang === 'nl' ? 'nl-NL' : 'en-IE', {
     style: 'currency',
     currency: 'EUR',
   });
