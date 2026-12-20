@@ -236,23 +236,6 @@
   cursor: pointer;
 }
 
-.cert-more {
-  margin-top: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 28px;
-  border-radius: 999px;
-  background: #2f5a2e;
-  color: #fff;
-  font-family: 'Baloo 2', sans-serif;
-  font-weight: 700;
-  font-size: 17px;
-  border: none;
-  cursor: pointer;
-}
-
 /* Phones held upright: shrink everything so the whole certificate fits on one screen. */
 @media (max-width: 600px) {
   .cert-page {
@@ -345,7 +328,6 @@
     gap: 8px;
     flex-wrap: nowrap;
   }
-  .cert-more,
   .cert-pdf {
     flex: 1;
     min-height: 40px;

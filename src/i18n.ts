@@ -300,7 +300,6 @@ export const CERT_TEXT = {
     number: (n: string) => `Certificate no. ${n}`,
     signature: 'Chief Spore Officer',
     legal: 'Not legally binding. Emotionally binding.',
-    more: 'Meet more mushrooms',
     savePdf: 'Save as PDF',
   },
   ru: {
@@ -322,7 +321,6 @@ export const CERT_TEXT = {
     number: (n: string) => `Сертификат № ${n}`,
     signature: 'Главный по спорам',
     legal: 'Юридической силы не имеет. Эмоциональную имеет.',
-    more: 'Познакомиться с другими грибами',
     savePdf: 'Сохранить в PDF',
   },
   nl: {
@@ -344,7 +342,6 @@ export const CERT_TEXT = {
     number: (n: string) => `Certificaat nr. ${n}`,
     signature: 'Hoofd Sporenzaken',
     legal: 'Juridisch niet bindend. Emotioneel wel.',
-    more: 'Ontmoet meer paddenstoelen',
     savePdf: 'Opslaan als pdf',
   },
 } as const;

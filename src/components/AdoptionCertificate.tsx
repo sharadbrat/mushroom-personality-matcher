@@ -27,10 +27,6 @@ export default function AdoptionCertificate({ adoption }: Props) {
     };
   }, [c.title, adoption.name]);
 
-  const goHome = () => {
-    window.location.hash = '';
-    window.location.reload();
-  };
   const date = adoption.date
     ? new Date(`${adoption.date}T12:00:00`).toLocaleDateString(
         adoption.lang === 'ru' ? 'ru-RU' : adoption.lang === 'nl' ? 'nl-NL' : 'en-GB',
@@ -81,7 +77,6 @@ export default function AdoptionCertificate({ adoption }: Props) {
         </div>
         <div className="cert-buttons">
           <button className="cert-pdf" onClick={() => window.print()}>{c.savePdf}</button>
-          <button className="cert-more" onClick={goHome}>{c.more}</button>
         </div>
       </div>
     </div>
