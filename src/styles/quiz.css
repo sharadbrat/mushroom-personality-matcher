@@ -289,3 +289,25 @@
     flex-direction: column;
   }
 }
+
+.reveal-adopt {
+  align-self: flex-start;
+  margin-top: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: none;
+  background: #c4703f;
+  color: #fff;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 4px 0 #8f4a22;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .reveal-adopt {
+    align-self: center;
+  }
+}

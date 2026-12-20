@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import type { ConfettiPiece, Mushroom } from '../types';
 import { QUIZ_TEXT, REVEAL_MESSAGES_RU, TRAIT_LABELS, type Lang } from '../i18n';
 import { chipStyle } from '../utils';
+import { useLanguage } from '../LanguageContext';
+import AdoptDialog from './AdoptDialog';
 
 interface Props {
   matchPct: number;
@@ -16,6 +18,8 @@ interface Props {
 
 export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onClose, onBackToMushroom, messageIndex = 0, lang = 'en' }: Props) {
   const t = QUIZ_TEXT[lang];
+  const { t: ui } = useLanguage();
+  const [adoptOpen, setAdoptOpen] = useState(false);
   // Count up from 0 to the score in whole-number steps.
   const [shownPct, setShownPct] = useState(0);
   useEffect(() => {
@@ -67,8 +71,10 @@ export default function QuizReveal({ matchPct, mushroom, confetti, onRetake, onC
               <span key={tag} className="tag-chip" style={chipStyle(tag)}>{TRAIT_LABELS[lang]?.[tag] ?? tag}</span>
             ))}
           </div>
+          <button className="reveal-adopt" onClick={() => setAdoptOpen(true)}>{ui.adoptButton}</button>
         </div>
       </div>
+      {adoptOpen && <AdoptDialog mushroom={mushroom} onClose={() => setAdoptOpen(false)} />}
       <div className="reveal-actions">
         <button className="primary-button" onClick={onBackToMushroom}>{t.backToMushroom(mushroom.name)}</button>
         <button className="secondary-button" onClick={onRetake}>{t.retake}</button>
