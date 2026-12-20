@@ -301,6 +301,7 @@ export const CERT_TEXT = {
     signature: 'Chief Spore Officer',
     legal: 'Not legally binding. Emotionally binding.',
     more: 'Meet more mushrooms',
+    savePdf: 'Save as PDF',
   },
   ru: {
     eyebrow: 'Shroomarium · Отдел усыновления',
@@ -322,6 +323,7 @@ export const CERT_TEXT = {
     signature: 'Главный по спорам',
     legal: 'Юридической силы не имеет. Эмоциональную имеет.',
     more: 'Познакомиться с другими грибами',
+    savePdf: 'Сохранить в PDF',
   },
   nl: {
     eyebrow: 'Shroomarium · Afdeling Adopties',
@@ -343,5 +345,6 @@ export const CERT_TEXT = {
     signature: 'Hoofd Sporenzaken',
     legal: 'Juridisch niet bindend. Emotioneel wel.',
     more: 'Ontmoet meer paddenstoelen',
+    savePdf: 'Opslaan als pdf',
   },
 } as const;

@@ -60,6 +60,7 @@
 }
 
 .cert-photo-wrap {
+  flex: none;
   width: min(260px, 70%);
   aspect-ratio: 1;
   margin-top: 6px;
@@ -209,8 +210,34 @@
   font-style: italic;
 }
 
-.cert-more {
+.cert-buttons {
   margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+.cert-pdf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: none;
+  background: #c4703f;
+  color: #fff;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  box-shadow: 0 3px 0 #8f4a22;
+  cursor: pointer;
+}
+
+.cert-more {
+  margin-top: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -313,11 +340,17 @@
     margin-top: 2px;
     font-size: 13px;
   }
-  .cert-more {
+  .cert-buttons {
     margin-top: 6px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .cert-more,
+  .cert-pdf {
+    flex: 1;
     min-height: 40px;
-    font-size: 15px;
-    padding: 0 22px;
+    font-size: 14px;
+    padding: 0 10px;
   }
 }
 
@@ -328,5 +361,78 @@
   }
   .cert-title {
     font-size: 19px;
+  }
+}
+
+/* Print and "Save as PDF": one A4 page, framed like the screen version. */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #1d3a20;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cert-page {
+    width: 210mm;
+    height: 296mm;
+    min-height: 0;
+    padding: 11mm;
+    overflow: hidden;
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cert-paper {
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    align-self: stretch;
+    justify-content: center;
+    gap: 8px;
+    padding: 9mm 12mm;
+    box-shadow: none;
+    border-width: 5px;
+  }
+  .cert-title {
+    font-size: 36px;
+  }
+  .cert-line {
+    font-size: 16px;
+  }
+  .cert-adopter {
+    font-size: 40px;
+  }
+  .cert-photo-wrap {
+    width: 190px;
+  }
+  .cert-mushroom {
+    font-size: 36px;
+  }
+  .cert-catchphrase {
+    font-size: 19px;
+  }
+  .cert-terms {
+    font-size: 16px;
+  }
+  .cert-note-text {
+    font-size: 22px;
+  }
+  .cert-thanks {
+    font-size: 22px;
+  }
+  .cert-seal {
+    width: 96px;
+    height: 96px;
+  }
+  .cert-meta {
+    font-size: 14px;
+  }
+  .cert-buttons {
+    display: none;
   }
 }

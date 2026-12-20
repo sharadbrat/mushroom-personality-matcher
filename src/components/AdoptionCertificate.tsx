@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { CERT_TEXT } from '../i18n';
 import type { Adoption } from '../adoption';
 import { mushrooms } from '../data/mushrooms';
@@ -17,6 +18,15 @@ function certNumber(a: Adoption): string {
 export default function AdoptionCertificate({ adoption }: Props) {
   const c = CERT_TEXT[adoption.lang];
   const mushroom = mushrooms.find((m) => m.id === adoption.mushroomId);
+  // The browser names a saved PDF after the page title.
+  useEffect(() => {
+    const old = document.title;
+    document.title = `${c.title} - ${adoption.name}`;
+    return () => {
+      document.title = old;
+    };
+  }, [c.title, adoption.name]);
+
   const goHome = () => {
     window.location.hash = '';
     window.location.reload();
@@ -69,7 +79,10 @@ export default function AdoptionCertificate({ adoption }: Props) {
             <div className="cert-legal">{c.legal}</div>
           </div>
         </div>
-        <button className="cert-more" onClick={goHome}>{c.more}</button>
+        <div className="cert-buttons">
+          <button className="cert-pdf" onClick={() => window.print()}>{c.savePdf}</button>
+          <button className="cert-more" onClick={goHome}>{c.more}</button>
+        </div>
       </div>
     </div>
   );
