@@ -90,7 +90,7 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Hero | New | alert · curious · sweet | Hero, in name only. Still scared of the dark. |
 | Honey | New | curious · gentle · sweet | Sweet as the name promises. Slightly nosy about it. |
 | Infinity | Refreshed | calm · quirky · sleepy | All veins and no end in sight. Tracing them put her to sleep. |
-| Jamie | Restored | curious · friendly · happy | Everyone's favorite new best friend. |
+| Jamie | Refreshed | curious · friendly · happy | Everyone's favorite new best friend. |
 | Jimothy | New | serious · stubborn · calm | Not impressed. Rarely is. |
 | Jingle | New | surprised · playful · friendly | Wide eyes, tiny mouth. Heard something. Won’t say what. |
 | Johaness | Restored | calm · gentle · sweet | Quietly the nicest one here. |
@@ -103,7 +103,7 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Lorelei | Restored | calm · serene · sleepy | Drifting off somewhere lovely. |
 | Louis ×2 | Multi-piece | grumpy · serious · nervous | Louis has concerns. Several. |
 | Lumen | Restored | alert · mysterious · serious | Watching. Always watching. |
-| Mabel | New | alert · mysterious · nervous | Knows something. Isn't saying what. |
+| Mabel | Refreshed | alert · mysterious · nervous | Knows something. Isn't saying what. |
 | Mark | Restored | curious · playful · silly | Found a ladybug. Life complete. |
 | Maxie | New | curious · silly · surprised | Didn't see that coming. Never does. |
 | Mikkey | New | happy · friendly · silly | Permanent grin. Has never had a bad day. |
@@ -116,9 +116,12 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Nina | New | curious · happy · surprised | Delighted by absolutely everything, apparently. |
 | Niuls | New | confident · sassy · playful | Hands on hips. Judging your outfit. |
 | Norbert | New | calm · cozy · happy | Orange you glad he's this chill? |
+| Noah | New | calm · quiet · cozy | Quiet company. The warm kind. |
 | Nosewise ×2 | Multi-piece | alert · curious · quirky | You can rely on him, he's pretty damn serious. |
 | Nugget | Refreshed | calm · mysterious · quiet | Says nothing. Somehow says everything. |
 | Okayniel | New | confident · playful · cheerful | Gives the OK sign to absolutely everything. |
+| Oliver | New | gentle · happy · sweet | Soft as a cloud, sweet as pie. |
+| Olivia | New | cheerful · playful · friendly | Polka dots and good vibes only. |
 | Onyx | New | serious · stubborn · alert | Cold as the stone. Twice as sharp. |
 | Peach | New | curious · gentle · nervous | Soft, fuzzy, easily bruised. |
 | Pesto | Restored | alert · curious · gentle | Sharp eyes, soft heart. |
@@ -167,6 +170,7 @@ Legend: **New** = brand-new character, first appearance in the 2026-08-15 photo 
 | Whycelium ×2 | Multi-piece | energetic · silly · surprised | So what? Who cares? Whatever. Take Whycelium home, he handles all the nonsense. |
 | Willy | New | happy · playful · sweet | Wears a candy-cane hat year-round. No regrets. |
 | Winnie | New | cheerful · gentle · sweet | Blushes at everything. Means it every time. |
+| Winter | New | dreamy · mysterious · quirky | Dreams in purple. Wakes up smiling. |
 | Грибгорий | New | nervous · surprised · silly | Веселье приносит и вкус бодрящий! Праздник с грибом всегда настоящий! |
 | Гриборис Ёлкин | New | mysterious · wise · serious | Веселье приносит и вкус бодрящий! Праздник с грибом всегда настоящий! |
 | Грибрагим | New | sassy · sleepy · playful | желает вам огрибенного года! |
